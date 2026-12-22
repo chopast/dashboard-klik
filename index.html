@@ -15,7 +15,6 @@
       --primary: #0f4c81;
       --primary-ink: #ffffff;
       --primary-soft: #e0effa;
-      --accent: #0f766e;
       --green-bg: #dcfce7; --green: #15803d;
       --blue-bg: #dbeafe; --blue: #1d4ed8;
       --purple-bg: #ede9fe; --purple: #6d28d9;
@@ -42,24 +41,50 @@
       flex-shrink: 0;
       background: linear-gradient(180deg, #0b2f52 0%, #0f4c81 100%);
       color: #fff;
-      padding: 20px 14px;
+      padding: 18px 14px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
       position: sticky;
       top: 0;
       height: 100vh;
     }
-    .brand { padding: 4px 10px; }
-    .brand small { display: block; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.78; }
-    .brand strong { font-size: 1.05rem; display: block; margin-top: 2px; }
+    .brand {
+      background: #ffffff;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .brand img {
+      width: 100%;
+      max-height: 48px;
+      object-fit: contain;
+      object-position: left center;
+      display: block;
+    }
+    .brand-meta small {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .brand-meta strong {
+      font-size: 0.96rem;
+      color: var(--primary);
+      display: block;
+    }
 
     nav { display: flex; flex-direction: column; gap: 6px; }
     .nav-btn {
       width: 100%;
       text-align: left;
       background: transparent;
-      color: rgba(255,255,255,0.86);
+      color: rgba(255,255,255,0.88);
       border: 1px solid transparent;
       padding: 10px 12px;
       border-radius: 10px;
@@ -86,7 +111,7 @@
       padding: 12px;
       border-radius: 10px;
       background: rgba(255,255,255,0.1);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       line-height: 1.45;
     }
 
@@ -147,10 +172,23 @@
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 18px; }
     .card h2 { margin: 0 0 12px; font-size: 1rem; }
 
-    .bar-row { margin-bottom: 12px; }
+    .bar-row { margin-bottom: 12px; cursor: pointer; }
     .bar-head { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 5px; }
     .bar-track { height: 9px; background: var(--bg); border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+
+    .agenda-item {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    .agenda-item:hover { background: var(--primary-soft); }
 
     .toolbar {
       display: flex;
@@ -177,6 +215,8 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
     th { background: var(--surface-2); color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; }
+    tbody tr { cursor: pointer; transition: background 0.12s; }
+    tbody tr:hover { background: var(--primary-soft); }
     tr:last-child td { border-bottom: none; }
     .actions-cell { white-space: nowrap; display: flex; gap: 5px; }
 
@@ -185,11 +225,68 @@
     .b-mlt { background: var(--purple-bg); color: var(--purple); }
     .b-hib { background: var(--green-bg); color: var(--green); }
     .b-dn  { background: var(--orange-bg); color: var(--orange); }
+    .b-all { background: var(--red-bg); color: var(--red); }
     .a-ok  { background: var(--green-bg); color: var(--green); }
     .a-90  { background: var(--amber-bg); color: var(--amber); }
     .a-30, .a-exp { background: var(--red-bg); color: var(--red); }
 
-    /* Modal & Drawer */
+    /* Kalender Event */
+    .cal-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .cal-dow {
+      padding: 10px;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-2);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .cal-cell {
+      min-height: 112px;
+      padding: 8px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .cal-cell.muted { background: #f8fafc; color: #94a3b8; }
+    .cal-day { font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
+    .event-chip {
+      font-size: 0.72rem;
+      padding: 4px 6px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .ev-hib { background: var(--green-bg); color: var(--green); }
+    .ev-bil { background: var(--blue-bg); color: var(--blue); }
+    .ev-mlt { background: var(--purple-bg); color: var(--purple); }
+    .ev-dn  { background: var(--orange-bg); color: var(--orange); }
+    .ev-all { background: var(--red-bg); color: var(--red); }
+
+    /* Modal */
     .backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
       display: none; align-items: center; justify-content: center; padding: 18px; z-index: 60;
@@ -214,7 +311,7 @@
       body { flex-direction: column; }
       aside { width: 100%; height: auto; position: static; }
       nav { flex-direction: row; flex-wrap: wrap; }
-      .nav-btn { width: auto; flex: 1 1 190px; }
+      .nav-btn { width: auto; flex: 1 1 180px; }
       .form-grid, .detail-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -222,34 +319,43 @@
 <body>
   <aside>
     <div class="brand">
-      <small>Biro KLIK • KESDM</small>
-      <strong>Master Kerja Sama</strong>
+      <img src="./logo-esdm.png" alt="Logo Kementerian ESDM" onerror="this.style.display='none'" />
+      <div class="brand-meta">
+        <small>Biro KLIK • KESDM</small>
+        <strong>Master Kerja Sama</strong>
+      </div>
     </div>
+
     <nav id="navMenu">
       <button class="nav-btn active" data-page="home" onclick="goPage('home')">
-        <span>1. Home (Dashboard)</span>
+        <span>Home (Dashboard)</span>
         <span class="nav-count" id="cnt-all">0</span>
       </button>
       <button class="nav-btn" data-page="regional" onclick="goPage('regional')">
-        <span>2. Regional &amp; Multilateral</span>
+        <span>Regional &amp; Multilateral</span>
         <span class="nav-count" id="cnt-regional">0</span>
       </button>
       <button class="nav-btn" data-page="bilateral" onclick="goPage('bilateral')">
-        <span>3. Bilateral</span>
+        <span>Bilateral</span>
         <span class="nav-count" id="cnt-bilateral">0</span>
       </button>
       <button class="nav-btn" data-page="hibah" onclick="goPage('hibah')">
-        <span>4. Hibah</span>
+        <span>Hibah</span>
         <span class="nav-count" id="cnt-hibah">0</span>
       </button>
       <button class="nav-btn" data-page="dn" onclick="goPage('dn')">
-        <span>5. Dalam Negeri</span>
+        <span>Dalam Negeri</span>
         <span class="nav-count" id="cnt-dn">0</span>
       </button>
+      <button class="nav-btn" data-page="calendar" onclick="goPage('calendar')">
+        <span>Kalender Event</span>
+        <span class="nav-count" id="cnt-events">0</span>
+      </button>
     </nav>
+
     <div class="aside-footer">
       <strong>Mode Uji Coba GitHub Pages</strong><br />
-      Perubahan CRUD tersimpan otomatis di browser (<code>localStorage</code>). Gunakan Export CSV untuk sinkronisasi ke Google Sheets.
+      Perubahan data &amp; event tersimpan otomatis di browser (<code>localStorage</code>). Gunakan Export CSV untuk sinkronisasi ke Google Sheets.
     </div>
   </aside>
 
@@ -259,8 +365,8 @@
         <h1 id="pageTitle">Home — Dashboard Kerja Sama</h1>
         <p id="pageSubtitle">Ringkasan lintas SubKoordinator: Bilateral, Regional &amp; Multilateral, Hibah, dan Dalam Negeri</p>
       </div>
-      <div class="header-actions">
-        <button class="primary" onclick="openFormModal(null)">+ Tambah Data</button>
+      <div class="header-actions" id="headerActions">
+        <button class="primary" onclick="openPrimaryAdd()">+ Tambah Data</button>
         <button onclick="exportCurrentCSV()">Export CSV</button>
         <label class="btn-label" for="csvFile">Import CSV</label>
         <input id="csvFile" type="file" accept=".csv" class="hidden" onchange="importCSV(event)" />
@@ -269,7 +375,7 @@
     </header>
 
     <main>
-      <!-- HALAMAN 1: HOME -->
+      <!-- HOME -->
       <section id="page-home">
         <div class="kpi-grid" id="homeKpis"></div>
         <div class="grid-2">
@@ -303,7 +409,7 @@
         </div>
       </section>
 
-      <!-- HALAMAN 2-5: TABEL CRUD -->
+      <!-- TABEL CRUD -->
       <section id="page-table" class="hidden">
         <div class="toolbar">
           <div class="toolbar-left">
@@ -360,10 +466,42 @@
           </table>
         </div>
       </section>
+
+      <!-- KALENDER EVENT -->
+      <section id="page-calendar" class="hidden">
+        <div class="card" style="padding:0;overflow:hidden;">
+          <div class="cal-header">
+            <div>
+              <strong id="calMonthLabel" style="font-size:1.05rem;"></strong>
+              <div class="legend">
+                <span><i class="dot" style="background:var(--blue);"></i> Bilateral</span>
+                <span><i class="dot" style="background:var(--purple);"></i> Regional &amp; Multilateral</span>
+                <span><i class="dot" style="background:var(--green);"></i> Hibah</span>
+                <span><i class="dot" style="background:var(--orange);"></i> Dalam Negeri</span>
+                <span><i class="dot" style="background:var(--red);"></i> Cut-off / Semua SubKoordinator</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <select id="calCatFilter" onchange="renderCalendar()">
+                <option value="ALL">Semua Kategori</option>
+                <option value="Bilateral">Bilateral</option>
+                <option value="Multilateral">Regional &amp; Multilateral</option>
+                <option value="Hibah">Hibah</option>
+                <option value="Dalam Negeri">Dalam Negeri</option>
+                <option value="Umum">Cut-off / Umum</option>
+              </select>
+              <button onclick="shiftMonth(-1)">← Prev</button>
+              <button onclick="resetMonth()">Jan 2027</button>
+              <button onclick="shiftMonth(1)">Next →</button>
+            </div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+      </section>
     </main>
   </div>
 
-  <!-- MODAL VIEW -->
+  <!-- MODAL VIEW KS -->
   <div class="backdrop" id="viewBackdrop" onclick="closeBackdrop(event, 'viewBackdrop')">
     <div class="modal" onclick="event.stopPropagation()">
       <h3 id="viewTitle"></h3>
@@ -378,16 +516,13 @@
     </div>
   </div>
 
-  <!-- MODAL CREATE / EDIT -->
+  <!-- MODAL CREATE/EDIT KS -->
   <div class="backdrop" id="formBackdrop" onclick="closeBackdrop(event, 'formBackdrop')">
     <div class="modal" onclick="event.stopPropagation()">
       <h3 id="formTitle">Tambah Kerja Sama</h3>
       <form id="ksForm" onsubmit="saveForm(event)">
         <div class="form-grid">
-          <div class="form-field">
-            <label>ID_KS *</label>
-            <input name="ID_KS" required placeholder="KS-BIL-2026-010" />
-          </div>
+          <div class="form-field"><label>ID_KS *</label><input name="ID_KS" required placeholder="KS-BIL-2026-010" /></div>
           <div class="form-field">
             <label>Kategori_KS *</label>
             <select name="Kategori_KS" required>
@@ -397,34 +532,13 @@
               <option value="Dalam Negeri">Dalam Negeri</option>
             </select>
           </div>
-          <div class="form-field">
-            <label>Kawasan / Forum</label>
-            <input name="Kawasan" placeholder="Afrika / Regional / Nasional" />
-          </div>
-          <div class="form-field">
-            <label>Mitra / Forum *</label>
-            <input name="Mitra" required placeholder="Contoh: GIZ / Kenya / G20" />
-          </div>
-          <div class="form-field full">
-            <label>Judul Kerja Sama *</label>
-            <input name="Judul_Kerja_Sama" required />
-          </div>
-          <div class="form-field">
-            <label>Penandatangan</label>
-            <input name="Penandatangan" />
-          </div>
-          <div class="form-field">
-            <label>SubKoordinator Pengampu</label>
-            <input name="SubKoordinator" placeholder="SubKoordinator Bilateral" />
-          </div>
-          <div class="form-field">
-            <label>Tanggal Berlaku</label>
-            <input type="date" name="Tanggal_Berlaku" />
-          </div>
-          <div class="form-field">
-            <label>Tanggal Berakhir</label>
-            <input type="date" name="Tanggal_Berakhir" />
-          </div>
+          <div class="form-field"><label>Kawasan / Forum</label><input name="Kawasan" placeholder="Afrika / Regional / Nasional" /></div>
+          <div class="form-field"><label>Mitra / Forum *</label><input name="Mitra" required placeholder="GIZ / Kenya / G20" /></div>
+          <div class="form-field full"><label>Judul Kerja Sama *</label><input name="Judul_Kerja_Sama" required /></div>
+          <div class="form-field"><label>Penandatangan</label><input name="Penandatangan" /></div>
+          <div class="form-field"><label>SubKoordinator Pengampu</label><input name="SubKoordinator" placeholder="SubKoordinator Bilateral" /></div>
+          <div class="form-field"><label>Tanggal Berlaku</label><input type="date" name="Tanggal_Berlaku" /></div>
+          <div class="form-field"><label>Tanggal Berakhir</label><input type="date" name="Tanggal_Berakhir" /></div>
           <div class="form-field">
             <label>Status_KS *</label>
             <select name="Status_KS" required>
@@ -436,18 +550,9 @@
               <option value="Dibatalkan">Dibatalkan</option>
             </select>
           </div>
-          <div class="form-field">
-            <label>Progres (%)</label>
-            <input type="number" min="0" max="100" name="Progres_Pct" value="0" />
-          </div>
-          <div class="form-field full">
-            <label>Catatan Perkembangan</label>
-            <textarea name="Catatan_Perkembangan"></textarea>
-          </div>
-          <div class="form-field full">
-            <label>Tindak Lanjut / Rekomendasi</label>
-            <textarea name="Tindak_Lanjut_Rekomendasi"></textarea>
-          </div>
+          <div class="form-field"><label>Progres (%)</label><input type="number" min="0" max="100" name="Progres_Pct" value="0" /></div>
+          <div class="form-field full"><label>Catatan Perkembangan</label><textarea name="Catatan_Perkembangan"></textarea></div>
+          <div class="form-field full"><label>Tindak Lanjut / Rekomendasi</label><textarea name="Tindak_Lanjut_Rekomendasi"></textarea></div>
         </div>
         <div class="modal-foot">
           <button type="button" onclick="closeModal('formBackdrop')">Batal</button>
@@ -457,47 +562,101 @@
     </div>
   </div>
 
+  <!-- MODAL VIEW EVENT -->
+  <div class="backdrop" id="evViewBackdrop" onclick="closeBackdrop(event, 'evViewBackdrop')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3 id="evViewTitle"></h3>
+      <div id="evViewSub" style="color:var(--muted);font-size:0.84rem;"></div>
+      <div class="detail-grid" id="evViewGrid"></div>
+      <div class="detail-box"><small>Deskripsi / Catatan Agenda</small><div id="evViewDesc"></div></div>
+      <div class="modal-foot">
+        <button class="danger" id="evDeleteBtn">Hapus Event</button>
+        <button onclick="closeModal('evViewBackdrop')">Tutup</button>
+        <button class="primary" id="evEditBtn">Edit Event</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CREATE/EDIT EVENT -->
+  <div class="backdrop" id="evFormBackdrop" onclick="closeBackdrop(event, 'evFormBackdrop')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3 id="evFormTitle">Tambah Event Kalender</h3>
+      <form id="evForm" onsubmit="saveEventForm(event)">
+        <div class="form-grid">
+          <div class="form-field full"><label>Judul Event *</label><input name="title" required placeholder="[Hibah] Monev Triwulan - ..." /></div>
+          <div class="form-field"><label>Tanggal *</label><input type="date" name="date" required /></div>
+          <div class="form-field"><label>Jam (WIB)</label><input name="time" placeholder="09:00–11:00" /></div>
+          <div class="form-field">
+            <label>Kategori *</label>
+            <select name="kategori" required>
+              <option value="Bilateral">Bilateral</option>
+              <option value="Multilateral">Multilateral</option>
+              <option value="Hibah">Hibah</option>
+              <option value="Dalam Negeri">Dalam Negeri</option>
+              <option value="Umum">Umum</option>
+            </select>
+          </div>
+          <div class="form-field"><label>SubKoordinator / PIC</label><input name="pic" placeholder="SubKoordinator Bilateral" /></div>
+          <div class="form-field full"><label>Deskripsi / Tautan Rapat</label><textarea name="desc"></textarea></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" onclick="closeModal('evFormBackdrop')">Batal</button>
+          <button type="submit" class="primary">Simpan Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
-    const STORAGE_KEY = "KLIK_MASTER_KS_V1";
+    const STORAGE_KEY = "KLIK_MASTER_KS_V2";
+    const EVENTS_KEY  = "KLIK_KALENDER_EVENTS_V2";
+
     const SEED_DATA = [
       { ID_KS:"KS-BIL-2023-001", Kategori_KS:"Bilateral", Kawasan:"Afrika", Mitra:"Aljazair", Judul_Kerja_Sama:"Agreement on Energy and Mining Cooperation", Penandatangan:"Menlu RI & Menlu Aljazair", SubKoordinator:"SubKoordinator Bilateral", Tanggal_Berlaku:"2025-08-21", Tanggal_Berakhir:"2035-08-21", Status_KS:"Aktif", Progres_Pct:80, Catatan_Perkembangan:"Pemberlakuan efektif sejak 21 Agustus 2025.", Tindak_Lanjut_Rekomendasi:"Pantau operasi PIEP di Blok 405A dan agenda JTC." },
       { ID_KS:"KS-BIL-2023-002", Kategori_KS:"Bilateral", Kawasan:"Afrika", Mitra:"Kenya", Judul_Kerja_Sama:"MoU in the Energy Sector", Penandatangan:"Menteri ESDM & Menteri Energi Kenya", SubKoordinator:"SubKoordinator Bilateral", Tanggal_Berlaku:"2023-08-21", Tanggal_Berakhir:"2027-02-10", Status_KS:"Aktif", Progres_Pct:65, Catatan_Perkembangan:"3rd Exchange SSTC Geothermal terlaksana di Manado/Tomohon.", Tindak_Lanjut_Rekomendasi:"Siapkan evaluasi perpanjangan MoU (mendekati H-90)." },
       { ID_KS:"KS-MLT-1999-001", Kategori_KS:"Multilateral", Kawasan:"Global", Mitra:"G20", Judul_Kerja_Sama:"Energy Abundance Working Group / Ministerial Meeting", Penandatangan:"Forum Multilateral", SubKoordinator:"SubKoordinator Multilateral", Tanggal_Berlaku:"1999-09-26", Tanggal_Berakhir:"", Status_KS:"Aktif", Progres_Pct:70, Catatan_Perkembangan:"Fokus ketahanan energi, perizinan, dan mineral kritis.", Tindak_Lanjut_Rekomendasi:"Koordinasi materi teknis lintas Ditjen." },
       { ID_KS:"KS-REG-2025-002", Kategori_KS:"Multilateral", Kawasan:"Regional (ASEAN)", Mitra:"AMEM", Judul_Kerja_Sama:"ASEAN Minister on Energy Meeting (APAEC 2026-2030)", Penandatangan:"AMS Energy Ministers", SubKoordinator:"SubKoordinator Multilateral", Tanggal_Berlaku:"2025-10-17", Tanggal_Berakhir:"2030-12-31", Status_KS:"Aktif", Progres_Pct:75, Catatan_Perkembangan:"Tindak lanjut MoU Enhanced APG & New APSA.", Tindak_Lanjut_Rekomendasi:"Finalisasi kesiapan SOME & AMEM." },
       { ID_KS:"KS-HIB-2026-001", Kategori_KS:"Hibah", Kawasan:"Bilateral / Eropa", Mitra:"GIZ (Jerman)", Judul_Kerja_Sama:"Energy Hub 2.0: Green Energy Top-up", Penandatangan:"Kepala Biro KLIK & GIZ", SubKoordinator:"SubKoordinator Hibah", Tanggal_Berlaku:"2026-09-01", Tanggal_Berakhir:"2028-08-31", Status_KS:"Aktif", Progres_Pct:40, Catatan_Perkembangan:"Penyusunan roadmap implementasi (EUR 5 jt).", Tindak_Lanjut_Rekomendasi:"Sinkronisasi registrasi & realisasi MAK 709/721." },
-      { ID_KS:"KS-DN-2026-001", Kategori_KS:"Dalam Negeri", Kawasan:"Nasional", Mitra:"K/L & Pemda", Judul_Kerja_Sama:"Sinergi Pengembangan EBT Daerah", Penandatangan:"Ditjen EBTKE & Pemda", SubKoordinator:"SubKoordinator Dalam Negeri", Tanggal_Beraku:"2026-07-01", Tanggal_Berakhir:"2028-06-30", Status_KS:"Aktif", Progres_Pct:50, Catatan_Perkembangan:"Pendampingan teknis & pertukaran data daerah.", Tindak_Lanjut_Rekomendasi:"Verifikasi draf PKS prioritas." }
+      { ID_KS:"KS-DN-2026-001", Kategori_KS:"Dalam Negeri", Kawasan:"Nasional", Mitra:"K/L & Pemda", Judul_Kerja_Sama:"Sinergi Pengembangan EBT Daerah", Penandatangan:"Ditjen EBTKE & Pemda", SubKoordinator:"SubKoordinator Dalam Negeri", Tanggal_Berlaku:"2026-07-01", Tanggal_Berakhir:"2028-06-30", Status_KS:"Aktif", Progres_Pct:50, Catatan_Perkembangan:"Pendampingan teknis & pertukaran data daerah.", Tindak_Lanjut_Rekomendasi:"Verifikasi draf PKS prioritas." }
     ];
 
-    const AGENDAS = [
-      { date:"2027-01-12", title:"[Hibah] Monev Triwulan - Energy Hub 2.0 GIZ", pic:"SubKoordinator Hibah" },
-      { date:"2027-01-25", title:"[ALL] Cut-off Update Data Bulanan Master Kerja Sama", pic:"Seluruh SubKoordinator" },
-      { date:"2027-02-05", title:"[Multilateral] Koordinasi SSTC & Forum Regional", pic:"SubKoordinator Multilateral" },
-      { date:"2027-02-12", title:"[Dalam Negeri] Sinkronisasi PKS EBT Daerah", pic:"SubKoordinator Dalam Negeri" }
+    const SEED_EVENTS = [
+      { id:"EV-1", date:"2027-01-12", time:"09:00–11:00", kategori:"Hibah", title:"[Hibah] Monev Triwulan - Energy Hub 2.0 GIZ", pic:"SubKoordinator Hibah", desc:"Tinjauan progres Q1 2027 & realisasi anggaran pada Master Kerja Sama." },
+      { id:"EV-2", date:"2027-01-25", time:"08:00–17:00", kategori:"Umum", title:"[ALL] Cut-off Update Data Bulanan Master Kerja Sama", pic:"Seluruh SubKoordinator", desc:"Batas akhir pembaruan Status_KS dan Tindak Lanjut sebelum paparan pimpinan." },
+      { id:"EV-3", date:"2027-01-25", time:"13:30–15:30", kategori:"Bilateral", title:"[Bilateral] Joint Working Group - RI-Korea MOTIE", pic:"SubKoordinator Bilateral", desc:"Pembahasan perpanjangan MoU dan rencana kerja teknis 2027." },
+      { id:"EV-4", date:"2027-02-05", time:"10:00–11:30", kategori:"Multilateral", title:"[Multilateral] Koordinasi SSTC & Forum Regional", pic:"SubKoordinator Multilateral", desc:"Finalisasi jadwal pelatihan teknis & persiapan forum regional." },
+      { id:"EV-5", date:"2027-02-12", time:"09:30–11:00", kategori:"Dalam Negeri", title:"[Dalam Negeri] Sinkronisasi PKS EBT Daerah", pic:"SubKoordinator Dalam Negeri", desc:"Koordinasi rencana kerja sama dan pertukaran data EBT dengan Pemda." }
     ];
 
     const PAGE_META = {
       home:     { title:"Home — Dashboard Kerja Sama", sub:"Ringkasan lintas SubKoordinator: Bilateral, Regional & Multilateral, Hibah, dan Dalam Negeri", cat:null },
-      regional: { title:"Kerja Sama Regional & Multilateral", sub:"Daftar forum regional & multilateral — Find/Search, Sort, Filter, dan CRUD", cat:"Multilateral" },
-      bilateral:{ title:"Kerja Sama Bilateral", sub:"Daftar perjanjian bilateral — Find/Search, Sort, Filter, dan CRUD", cat:"Bilateral" },
-      hibah:    { title:"Kerja Sama Hibah", sub:"Daftar kerja sama hibah — Find/Search, Sort, Filter, dan CRUD", cat:"Hibah" },
-      dn:       { title:"Kerja Sama Dalam Negeri", sub:"Daftar kerja sama dalam negeri — Find/Search, Sort, Filter, dan CRUD", cat:"Dalam Negeri" }
+      regional: { title:"Kerja Sama Regional & Multilateral", sub:"Daftar forum regional & multilateral — klik baris untuk melihat detail", cat:"Multilateral" },
+      bilateral:{ title:"Kerja Sama Bilateral", sub:"Daftar perjanjian bilateral — klik baris untuk melihat detail", cat:"Bilateral" },
+      hibah:    { title:"Kerja Sama Hibah", sub:"Daftar kerja sama hibah — klik baris untuk melihat detail", cat:"Hibah" },
+      dn:       { title:"Kerja Sama Dalam Negeri", sub:"Daftar kerja sama dalam negeri — klik baris untuk melihat detail", cat:"Dalam Negeri" },
+      calendar: { title:"Kalender Event Kerja Sama", sub:"Jadwal kegiatan lintas SubKoordinator — klik tanggal/event untuk melihat atau menambah agenda", cat:null }
     };
 
-    let data = loadData();
+    let data = loadJson(STORAGE_KEY, SEED_DATA);
+    let events = loadJson(EVENTS_KEY, SEED_EVENTS);
     let currentPage = "home";
     let editingId = null;
+    let editingEvId = null;
+    let viewYear = 2027;
+    let viewMonth = 0;
 
-    function loadData() {
+    function loadJson(key, fallback) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(key);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length) return parsed;
+          if (Array.isArray(parsed)) return parsed;
         }
       } catch (_) {}
-      return structuredClone(SEED_DATA);
+      return structuredClone(fallback);
     }
-    function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+    function saveData()   { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+    function saveEvents() { localStorage.setItem(EVENTS_KEY, JSON.stringify(events)); }
 
     function computeAlert(item) {
       if (!item.Tanggal_Berakhir || item.Status_KS !== "Aktif") return { label:"AMAN", cls:"a-ok", days:null };
@@ -512,7 +671,15 @@
       if (cat === "Bilateral") return "b-bil";
       if (cat === "Multilateral") return "b-mlt";
       if (cat === "Hibah") return "b-hib";
-      return "b-dn";
+      if (cat === "Dalam Negeri") return "b-dn";
+      return "b-all";
+    }
+    function evClass(cat) {
+      if (cat === "Bilateral") return "ev-bil";
+      if (cat === "Multilateral") return "ev-mlt";
+      if (cat === "Hibah") return "ev-hib";
+      if (cat === "Dalam Negeri") return "ev-dn";
+      return "ev-all";
     }
 
     function updateNavCounts() {
@@ -521,6 +688,7 @@
       document.getElementById("cnt-bilateral").textContent = data.filter(d => d.Kategori_KS === "Bilateral").length;
       document.getElementById("cnt-hibah").textContent = data.filter(d => d.Kategori_KS === "Hibah").length;
       document.getElementById("cnt-dn").textContent = data.filter(d => d.Kategori_KS === "Dalam Negeri").length;
+      document.getElementById("cnt-events").textContent = events.length;
     }
 
     function goPage(page) {
@@ -530,8 +698,16 @@
       document.getElementById("pageTitle").textContent = meta.title;
       document.getElementById("pageSubtitle").textContent = meta.sub;
       document.getElementById("page-home").classList.toggle("hidden", page !== "home");
-      document.getElementById("page-table").classList.toggle("hidden", page === "home");
+      document.getElementById("page-table").classList.toggle("hidden", page === "home" || page === "calendar");
+      document.getElementById("page-calendar").classList.toggle("hidden", page !== "calendar");
+      const addBtn = document.querySelector("#headerActions .primary");
+      addBtn.textContent = page === "calendar" ? "+ Tambah Event" : "+ Tambah Data";
       render();
+    }
+
+    function openPrimaryAdd() {
+      if (currentPage === "calendar") openEventFormModal(null);
+      else openFormModal(null);
     }
 
     function renderHome() {
@@ -547,20 +723,25 @@
         <div class="card"><div class="kpi-label">Rata-rata Progres</div><div class="kpi-val">${avgProg}%</div><div class="kpi-note">Capaian teknis tercatat</div></div>
       `;
 
-      const cats = ["Bilateral","Multilateral","Hibah","Dalam Negeri"];
+      const cats = [
+        { k:"Bilateral", label:"Bilateral", page:"bilateral" },
+        { k:"Multilateral", label:"Regional & Multilateral", page:"regional" },
+        { k:"Hibah", label:"Hibah", page:"hibah" },
+        { k:"Dalam Negeri", label:"Dalam Negeri", page:"dn" }
+      ];
       document.getElementById("categoryBars").innerHTML = cats.map(c => {
-        const n = data.filter(d => d.Kategori_KS === c).length;
+        const n = data.filter(d => d.Kategori_KS === c.k).length;
         const pct = total ? Math.round((n / total) * 100) : 0;
-        const label = c === "Multilateral" ? "Regional & Multilateral" : c;
-        return `<div class="bar-row"><div class="bar-head"><span>${label}</span><strong>${n} (${pct}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
+        return `<div class="bar-row" onclick="goPage('${c.page}')"><div class="bar-head"><span>${c.label}</span><strong>${n} (${pct}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
       }).join("");
 
-      document.getElementById("agendaList").innerHTML = AGENDAS.map(a =>
-        `<div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;font-size:0.84rem;">
-          <div><strong>${a.title}</strong><div style="color:var(--muted);font-size:0.76rem;">${a.pic}</div></div>
-          <span class="badge b-bil">${a.date}</span>
+      const upcoming = [...events].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5);
+      document.getElementById("agendaList").innerHTML = upcoming.length ? upcoming.map(a =>
+        `<div class="agenda-item" onclick="openEventViewModal('${esc(a.id)}')">
+          <div><strong>${esc(a.title)}</strong><div style="color:var(--muted);font-size:0.76rem;">${esc(a.pic || "-")} • ${esc(a.time || "-")}</div></div>
+          <span class="badge ${catBadge(a.kategori)}">${esc(a.date)}</span>
         </div>`
-      ).join("");
+      ).join("") : `<div style="color:var(--muted);font-size:0.84rem;">Belum ada event kalender.</div>`;
 
       const priorityRows = [...data]
         .map(d => ({ d, al: computeAlert(d) }))
@@ -568,7 +749,7 @@
         .slice(0, 6);
 
       document.getElementById("radarBody").innerHTML = priorityRows.map(({ d, al }) => `
-        <tr onclick="openViewModal('${esc(d.ID_KS)}')" style="cursor:pointer;">
+        <tr onclick="openViewModal('${esc(d.ID_KS)}')">
           <td><strong>${esc(d.ID_KS)}</strong></td>
           <td><span class="badge ${catBadge(d.Kategori_KS)}">${esc(d.Kategori_KS)}</span></td>
           <td>${esc(d.Mitra)}</td>
@@ -591,8 +772,7 @@
       let rows = data.filter(d => {
         if (cat && d.Kategori_KS !== cat) return false;
         if (st !== "ALL" && d.Status_KS !== st) return false;
-        const al = computeAlert(d).label;
-        if (alFilter !== "ALL" && al !== alFilter) return false;
+        if (alFilter !== "ALL" && computeAlert(d).label !== alFilter) return false;
         const hay = `${d.ID_KS} ${d.Kawasan} ${d.Mitra} ${d.Judul_Kerja_Sama} ${d.Penandatangan} ${d.SubKoordinator}`.toLowerCase();
         return !q || hay.includes(q);
       });
@@ -608,7 +788,7 @@
       document.getElementById("crudBody").innerHTML = rows.length ? rows.map(d => {
         const al = computeAlert(d);
         return `
-          <tr>
+          <tr onclick="openViewModal('${esc(d.ID_KS)}')">
             <td><strong>${esc(d.ID_KS)}</strong></td>
             <td>${esc(d.Kawasan || "-")}</td>
             <td><strong>${esc(d.Mitra)}</strong><div style="font-size:0.75rem;color:var(--muted);">${esc(d.SubKoordinator || "")}</div></td>
@@ -617,7 +797,7 @@
             <td><span class="badge ${al.cls}">${al.label}</span></td>
             <td>${esc(d.Status_KS)}</td>
             <td>${Number(d.Progres_Pct || 0)}%</td>
-            <td class="actions-cell">
+            <td class="actions-cell" onclick="event.stopPropagation()">
               <button class="sm" onclick="openViewModal('${esc(d.ID_KS)}')">View</button>
               <button class="sm" onclick="openFormModal('${esc(d.ID_KS)}')">Edit</button>
               <button class="sm danger" onclick="deleteItem('${esc(d.ID_KS)}')">Del</button>
@@ -627,6 +807,38 @@
       }).join("") : `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px;">Tidak ada data yang cocok.</td></tr>`;
     }
 
+    function renderCalendar() {
+      const filter = document.getElementById("calCatFilter").value;
+      const monthNames = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+      document.getElementById("calMonthLabel").textContent = `${monthNames[viewMonth]} ${viewYear}`;
+      const filtered = events.filter(e => filter === "ALL" || e.kategori === filter);
+
+      const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const dows = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+      let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+
+      for (let i = 0; i < firstDay; i++) html += `<div class="cal-cell muted"></div>`;
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${viewYear}-${String(viewMonth + 1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+        const dayEvs = filtered.filter(e => e.date === iso);
+        html += `<div class="cal-cell" onclick="openEventFormModal(null, '${iso}')">
+          <div class="cal-day">${day}</div>
+          ${dayEvs.map(ev => `<div class="event-chip ${evClass(ev.kategori)}" onclick="event.stopPropagation(); openEventViewModal('${esc(ev.id)}')">${esc(ev.time || "")} ${esc(ev.title)}</div>`).join("")}
+        </div>`;
+      }
+      document.getElementById("calGrid").innerHTML = html;
+    }
+
+    function shiftMonth(delta) {
+      viewMonth += delta;
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      renderCalendar();
+    }
+    function resetMonth() { viewYear = 2027; viewMonth = 0; renderCalendar(); }
+
+    /* Modal Kerja Sama */
     function openViewModal(id) {
       const d = data.find(x => x.ID_KS === id);
       if (!d) return;
@@ -666,18 +878,13 @@
 
     function saveForm(e) {
       e.preventDefault();
-      const fd = new FormData(e.target);
-      const item = Object.fromEntries(fd.entries());
+      const item = Object.fromEntries(new FormData(e.target).entries());
       item.Progres_Pct = Number(item.Progres_Pct || 0);
-
       if (editingId) {
         const idx = data.findIndex(x => x.ID_KS === editingId);
         if (idx >= 0) data[idx] = item;
       } else {
-        if (data.some(x => x.ID_KS === item.ID_KS)) {
-          alert("ID_KS sudah ada. Gunakan ID unik.");
-          return;
-        }
+        if (data.some(x => x.ID_KS === item.ID_KS)) { alert("ID_KS sudah ada. Gunakan ID unik."); return; }
         data.unshift(item);
       }
       saveData();
@@ -692,10 +899,65 @@
       render();
     }
 
+    /* Modal Event Kalender */
+    function openEventViewModal(evId) {
+      const ev = events.find(x => x.id === evId);
+      if (!ev) return;
+      document.getElementById("evViewTitle").textContent = ev.title;
+      document.getElementById("evViewSub").textContent = `${ev.date} • ${ev.time || "-"} WIB`;
+      document.getElementById("evViewGrid").innerHTML = `
+        <div class="detail-box"><small>Kategori</small>${esc(ev.kategori)}</div>
+        <div class="detail-box"><small>SubKoordinator / PIC</small>${esc(ev.pic || "-")}</div>
+      `;
+      document.getElementById("evViewDesc").textContent = ev.desc || "-";
+      document.getElementById("evEditBtn").onclick = () => { closeModal("evViewBackdrop"); openEventFormModal(ev.id); };
+      document.getElementById("evDeleteBtn").onclick = () => {
+        if (!confirm(`Hapus event "${ev.title}"?`)) return;
+        events = events.filter(x => x.id !== ev.id);
+        saveEvents();
+        closeModal("evViewBackdrop");
+        render();
+      };
+      document.getElementById("evViewBackdrop").classList.add("open");
+    }
+
+    function openEventFormModal(evId, presetDate) {
+      editingEvId = evId;
+      const form = document.getElementById("evForm");
+      form.reset();
+      if (evId) {
+        const ev = events.find(x => x.id === evId);
+        if (!ev) return;
+        document.getElementById("evFormTitle").textContent = "Edit Event Kalender";
+        Object.entries(ev).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v ?? ""; });
+      } else {
+        document.getElementById("evFormTitle").textContent = "Tambah Event Kalender";
+        form.elements["date"].value = presetDate || `${viewYear}-${String(viewMonth + 1).padStart(2,"0")}-01`;
+      }
+      document.getElementById("evFormBackdrop").classList.add("open");
+    }
+
+    function saveEventForm(e) {
+      e.preventDefault();
+      const obj = Object.fromEntries(new FormData(e.target).entries());
+      if (editingEvId) {
+        const idx = events.findIndex(x => x.id === editingEvId);
+        if (idx >= 0) events[idx] = { ...events[idx], ...obj };
+      } else {
+        obj.id = "EV-" + Date.now();
+        events.push(obj);
+      }
+      saveEvents();
+      closeModal("evFormBackdrop");
+      render();
+    }
+
     function resetDemoData() {
-      if (!confirm("Kembalikan data ke contoh awal?")) return;
+      if (!confirm("Kembalikan data kerja sama & kalender ke contoh awal?")) return;
       data = structuredClone(SEED_DATA);
+      events = structuredClone(SEED_EVENTS);
       saveData();
+      saveEvents();
       render();
     }
 
@@ -703,9 +965,7 @@
       const cat = PAGE_META[currentPage].cat;
       const rows = cat ? data.filter(d => d.Kategori_KS === cat) : data;
       const cols = ["ID_KS","Kategori_KS","Kawasan","Mitra","Judul_Kerja_Sama","Penandatangan","SubKoordinator","Tanggal_Berlaku","Tanggal_Berakhir","Status_KS","Progres_Pct","Catatan_Perkembangan","Tindak_Lanjut_Rekomendasi"];
-      const csv = [cols.join(",")].concat(
-        rows.map(r => cols.map(c => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(","))
-      ).join("\n");
+      const csv = [cols.join(",")].concat(rows.map(r => cols.map(c => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(","))).join("\n");
       const blob = new Blob([csv], { type:"text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -716,67 +976,5 @@
     }
 
     function parseCSV(text) {
-      const rows = [];
-      let row = [], cur = "", inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i], next = text[i + 1];
-        if (ch === '"' && inQuotes && next === '"') { cur += '"'; i++; }
-        else if (ch === '"') inQuotes = !inQuotes;
-        else if (ch === "," && !inQuotes) { row.push(cur); cur = ""; }
-        else if ((ch === "\n" || ch === "\r") && !inQuotes) {
-          if (ch === "\r" && next === "\n") i++;
-          row.push(cur); rows.push(row); row = []; cur = "";
-        } else cur += ch;
-      }
-      if (cur.length || row.length) { row.push(cur); rows.push(row); }
-      return rows.filter(r => r.some(cell => cell.trim() !== ""));
-    }
-
-    function importCSV(ev) {
-      const file = ev.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const parsed = parseCSV(reader.result);
-        if (parsed.length < 2) return;
-        const headers = parsed[0].map(h => h.trim());
-        const imported = parsed.slice(1).map(vals => {
-          const obj = {};
-          headers.forEach((h, i) => obj[h] = (vals[i] ?? "").trim());
-          return {
-            ID_KS: obj.ID_KS || `KS-IMP-${Math.random().toString(36).slice(2,6).toUpperCase()}`,
-            Kategori_KS: obj.Kategori_KS || PAGE_META[currentPage].cat || "Bilateral",
-            Kawasan: obj.Kawasan || "",
-            Mitra: obj.Mitra || "-",
-            Judul_Kerja_Sama: obj.Judul_Kerja_Sama || "Tanpa Judul",
-            Penandatangan: obj.Penandatangan || "",
-            SubKoordinator: obj.SubKoordinator || obj.PIC_SubKoordinator || "",
-            Tanggal_Berlaku: obj.Tanggal_Berlaku || "",
-            Tanggal_Berakhir: obj.Tanggal_Berakhir || "",
-            Status_KS: obj.Status_KS || "Aktif",
-            Progres_Pct: Number(obj.Progres_Pct || 0),
-            Catatan_Perkembangan: obj.Catatan_Perkembangan || "",
-            Tindak_Lanjut_Rekomendasi: obj.Tindak_Lanjut_Rekomendasi || ""
-          };
-        });
-        data = imported;
-        saveData();
-        render();
-      };
-      reader.readAsText(file);
-      ev.target.value = "";
-    }
-
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-    function closeBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
-    function esc(s) { return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
-
-    function render() {
-      updateNavCounts();
-      if (currentPage === "home") renderHome();
-      else renderTablePage();
-    }
-    render();
-  </script>
-</body>
-</html>
+      const rows = []; let row = [], cur = "", inQuotes = false;
+      for (let i = 0; i
