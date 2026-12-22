@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Integrasi Data & Kalender Kerja Sama — Biro KLIK KESDM</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f4c81;
+      --primary-soft: #e6f0fa;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0b2f52 0%, #0f4c81 60%, #166534 100%);
+      color: #fff;
+      padding: 20px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+    header p { margin: 4px 0 0; font-size: 0.875rem; opacity: 0.88; }
+
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    button, .btn-label {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    button:hover, .btn-label:hover { background: rgba(255,255,255,0.24); }
+    button.secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    button.secondary:hover { background: var(--surface-alt); }
+
+    main { max-width: 1320px; margin: 22px auto; padding: 0 20px 40px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+    .kpi-value { font-size: 1.75rem; font-weight: 700; margin-top: 6px; }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    select, input[type="search"] {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+      min-width: 165px;
+    }
+    input[type="search"] { min-width: 240px; }
+
+    .tabs { display: flex; gap: 6px; background: var(--surface-alt); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-weight: 600;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--surface-alt); color: var(--muted); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; position: sticky; top: 0; }
+    tbody tr { cursor: pointer; transition: background 0.12s; }
+    tbody tr:hover { background: var(--primary-soft); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-hibah { background: var(--green-bg); color: var(--green); }
+    .b-bilateral { background: var(--blue-bg); color: var(--blue); }
+    .b-sstc { background: var(--purple-bg); color: var(--purple); }
+    .b-default { background: #e2e8f0; color: #334155; }
+    .alert-aman { background: var(--green-bg); color: var(--green); }
+    .alert-h90 { background: var(--amber-bg); color: var(--amber); }
+    .alert-h30, .alert-update { background: var(--red-bg); color: var(--red); }
+
+    /* Kalender */
+    .cal-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+    }
+    .cal-dow {
+      padding: 10px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .cal-cell {
+      min-height: 118px;
+      padding: 8px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+    .cal-cell.muted { background: #f8fafc; color: #94a3b8; }
+    .cal-day { font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
+    .event-chip {
+      font-size: 0.73rem;
+      padding: 4px 6px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .ev-hibah { background: var(--green-bg); color: var(--green); }
+    .ev-bilateral { background: var(--blue-bg); color: var(--blue); }
+    .ev-sstc { background: var(--purple-bg); color: var(--purple); }
+    .ev-cutoff { background: var(--red-bg); color: var(--red); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 640px;
+      width: 100%;
+      padding: 22px 24px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+    .modal h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0; font-size: 0.86rem; }
+    .meta-box { background: var(--surface-alt); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); }
+    .meta-box small { display: block; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Dashboard Integrasi Data &amp; Kalender Kerja Sama — Biro KLIK</h1>
+      <p>Prototipe Single Source of Truth (SSOT) lintas SK • Selaras dengan Master Registry Kerja Sama KESDM</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" onclick="exportCSV()">Export CSV</button>
+      <label class="btn-label" for="csvInput">Import CSV</label>
+      <input id="csvInput" type="file" accept=".csv" class="hidden" onchange="importCSV(event)" />
+    </div>
+  </header>
+
+  <main>
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="toolbar">
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="Cari judul, ID_KS, mitra, satker..." oninput="render()" />
+        <select id="skFilter" onchange="render()">
+          <option value="ALL">Semua Kode_SK</option>
+          <option value="SK_HIBAH">SK_HIBAH</option>
+          <option value="SK_BILATERAL">SK_BILATERAL</option>
+          <option value="SK_SSTC">SK_SSTC</option>
+          <option value="SK_MULTILATERAL">SK_MULTILATERAL</option>
+          <option value="SK_DN">SK_DN</option>
+        </select>
+        <select id="statusFilter" onchange="render()">
+          <option value="ALL">Semua Status_KS</option>
+          <option value="Aktif">Aktif</option>
+          <option value="Negosiasi">Negosiasi</option>
+          <option value="Draft">Draft</option>
+          <option value="Perpanjangan">Perpanjangan</option>
+          <option value="Selesai">Selesai</option>
+        </select>
+      </div>
+      <div class="tabs">
+        <button id="tabRegistry" class="tab-btn active" type="button" onclick="switchTab('registry')">Master Registry</button>
+        <button id="tabCalendar" class="tab-btn" type="button" onclick="switchTab('calendar')">Kalender Bersama</button>
+      </div>
+    </section>
+
+    <section id="registryPanel" class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID_KS</th>
+              <th>Kode_SK</th>
+              <th>Judul Kerja Sama</th>
+              <th>Mitra &amp; Satker</th>
+              <th>Berakhir</th>
+              <th>Alert</th>
+              <th>Status</th>
+              <th>Progres / Keuangan</th>
+            </tr>
+          </thead>
+          <tbody id="registryBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="calendarPanel" class="panel hidden">
+      <div class="cal-header">
+        <div>
+          <strong id="calMonthLabel" style="font-size: 1.05rem;"></strong>
+          <div class="legend" style="margin-top: 6px;">
+            <span><i class="dot" style="background: var(--green);"></i> SK_HIBAH</span>
+            <span><i class="dot" style="background: var(--blue);"></i> SK_BILATERAL</span>
+            <span><i class="dot" style="background: var(--purple);"></i> SK_SSTC / Multilateral</span>
+            <span><i class="dot" style="background: var(--red);"></i> Cut-off / Alert</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="secondary" onclick="shiftMonth(-1)">← Prev</button>
+          <button type="button" class="secondary" onclick="resetMonth()">Jan 2027</button>
+          <button type="button" class="secondary" onclick="shiftMonth(1)">Next →</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3 id="modalTitle"></h3>
+      <div id="modalSubtitle" style="color: var(--muted); font-size: 0.85rem;"></div>
+      <div class="meta-grid" id="modalMeta"></div>
+      <div id="modalExtra" style="font-size: 0.86rem;"></div>
+      <div class="modal-footer">
+        <button type="button" class="secondary" onclick="closeModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const registryData = [
+      {
+        ID_KS: "KS-HIB-2026-001",
+        Kode_SK: "SK_HIBAH",
+        Judul_Kerja_Sama: "Energy Hub 2.0: Green Energy Top-up",
+        Jenis_Instrumen: "Grant Agreement",
+        Mitra: "GIZ (Jerman)",
+        Satker: "Ditjen EBTKE",
+        Tanggal_Berakhir: "2028-08-31",
+        Status_KS: "Aktif",
+        PIC_Internal: "hibah@esdm.go.id",
+        Progres_Pct: 40,
+        Outcome: "Penyusunan roadmap implementasi Energy Hub 2.0",
+        Keuangan: "EUR 5.000.000 (Realisasi: EUR 1.250.000 • Teregister)"
+      },
+      {
+        ID_KS: "KS-BIL-2026-002",
+        Kode_SK: "SK_BILATERAL",
+        Judul_Kerja_Sama: "Kerja Sama Transisi Energi & Ketenagalistrikan RI-Korea",
+        Jenis_Instrumen: "MoU",
+        Mitra: "MOTIE (Korea Selatan)",
+        Satker: "Ditjen Gatrik",
+        Tanggal_Berakhir: "2027-02-20",
+        Status_KS: "Aktif",
+        PIC_Internal: "bilateral@esdm.go.id",
+        Progres_Pct: 75,
+        Outcome: "Penyelenggaraan Joint Working Group RI-Korea ke-2",
+        Keuangan: "Non-Hibah / Teknis"
+      },
+      {
+        ID_KS: "KS-SST-2026-003",
+        Kode_SK: "SK_SSTC",
+        Judul_Kerja_Sama: "Indonesia-Cambodia-Germany SSTC Decentralized Renewable Energy",
+        Jenis_Instrumen: "IA",
+        Mitra: "MME (Kamboja)",
+        Satker: "PPSDM KEBTKE",
+        Tanggal_Berakhir: "2027-03-01",
+        Status_KS: "Aktif",
+        PIC_Internal: "sstc@esdm.go.id",
+        Progres_Pct: 60,
+        Outcome: "Workshop teknis DRE untuk delegasi Kamboja",
+        Keuangan: "Co-financing / Kapasitas"
+      }
+    ];
+
+    const calendarEvents = [
+      {
+        date: "2027-01-12",
+        time: "09:00–11:00",
+        kode: "SK_HIBAH",
+        cls: "ev-hibah",
+        title: "[SK_HIBAH] Monev Triwulan - Energy Hub 2.0 GIZ (Ditjen EBTKE)",
+        pic: "hibah@esdm.go.id",
+        desc: "Tinjauan progres Q1 2027 & realisasi anggaran pada Master Registry."
+      },
+      {
+        date: "2027-01-25",
+        time: "08:00–17:00",
+        kode: "ALL_SK",
+        cls: "ev-cutoff",
+        title: "[ALL_SK] Cut-off Update Data Bulanan Master Registry",
+        pic: "admin.klik@esdm.go.id",
+        desc: "Batas akhir pembaruan Status_KS dan OUTCOME_TEKNIS sebelum paparan pimpinan."
+      },
+      {
+        date: "2027-01-25",
+        time: "13:30–15:30",
+        kode: "SK_BILATERAL",
+        cls: "ev-bilateral",
+        title: "[SK_BILATERAL] Joint Working Group - RI-Korea MOTIE (Ditjen Gatrik)",
+        pic: "bilateral@esdm.go.id",
+        desc: "Pembahasan perpanjangan MoU (mendekati ambang alert masa berlaku)."
+      },
+      {
+        date: "2027-02-05",
+        time: "10:00–11:30",
+        kode: "SK_SSTC",
+        cls: "ev-sstc",
+        title: "[SK_SSTC] Rapat Koordinasi - Indonesia-Cambodia-Germany DRE (PPSDM KEBTKE)",
+        pic: "sstc@esdm.go.id",
+        desc: "Finalisasi jadwal pelatihan teknis delegasi Kamboja."
+      }
+    ];
+
+    let currentTab = "registry";
+    let viewYear = 2027;
+    let viewMonth = 0; // Jan 2027
+
+    function computeAlert(item) {
+      const today = new Date();
+      const end = new Date(item.Tanggal_Berakhir + "T00:00:00");
+      const diffDays = Math.ceil((end - today) / 86400000);
+      if (item.Status_KS === "Aktif" && diffDays < 0) return { label: "PERLU UPDATE", cls: "alert-update", days: diffDays };
+      if (item.Status_KS === "Aktif" && diffDays <= 30) return { label: "ALERT H-30", cls: "alert-h30", days: diffDays };
+      if (item.Status_KS === "Aktif" && diffDays <= 90) return { label: "ALERT H-90", cls: "alert-h90", days: diffDays };
+      return { label: "AMAN", cls: "alert-aman", days: diffDays };
+    }
+
+    function skBadgeClass(kode) {
+      if (kode === "SK_HIBAH") return "b-hibah";
+      if (kode === "SK_BILATERAL") return "b-bilateral";
+      if (kode === "SK_SSTC" || kode === "SK_MULTILATERAL") return "b-sstc";
+      return "b-default";
+    }
+
+    function getFilteredData() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sk = document.getElementById("skFilter").value;
+      const st = document.getElementById("statusFilter").value;
+      return registryData.filter(d => {
+        const matchSk = sk === "ALL" || d.Kode_SK === sk;
+        const matchSt = st === "ALL" || d.Status_KS === st;
+        const hay = `${d.ID_KS} ${d.Kode_SK} ${d.Judul_Kerja_Sama} ${d.Mitra} ${d.Satker}`.toLowerCase();
+        return matchSk && matchSt && (!q || hay.includes(q));
+      });
+    }
+
+    function renderKPIs(rows) {
+      const total = rows.length;
+      const aktif = rows.filter(r => r.Status_KS === "Aktif").length;
+      const alerts = rows.filter(r => computeAlert(r).label !== "AMAN").length;
+      const avgProg = total ? Math.round(rows.reduce((a, b) => a + Number(b.Progres_Pct || 0), 0) / total) : 0;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Total Kerja Sama</div><div class="kpi-value">${total}</div><div class="kpi-sub">Terfilter di registry</div></div>
+        <div class="kpi-card"><div class="kpi-label">Status Aktif</div><div class="kpi-value">${aktif}</div><div class="kpi-sub">Instrumen berjalan</div></div>
+        <div class="kpi-card"><div class="kpi-label">Alert Masa Berlaku</div><div class="kpi-value">${alerts}</div><div class="kpi-sub">H-90 / H-30 / Update</div></div>
+        <div class="kpi-card"><div class="kpi-label">Rata-rata Progres</div><div class="kpi-value">${avgProg}%</div><div class="kpi-sub">Output teknis tercatat</div></div>
+      `;
+    }
+
+    function renderRegistry(rows) {
+      const body = document.getElementById("registryBody");
+      if (!rows.length) {
+        body.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">Tidak ada data sesuai filter.</td></tr>`;
+        return;
+      }
+      body.innerHTML = rows.map((r, i) => {
+        const al = computeAlert(r);
+        return `
+          <tr onclick="openRegistryModal(${i})">
+            <td><strong>${r.ID_KS}</strong><div style="font-size:0.75rem;color:var(--muted);">${r.Jenis_Instrumen}</div></td>
+            <td><span class="badge ${skBadgeClass(r.Kode_SK)}">${r.Kode_SK}</span></td>
+            <td><strong>${r.Judul_Kerja_Sama}</strong><div style="font-size:0.78rem;color:var(--muted);">${r.Outcome}</div></td>
+            <td>${r.Mitra}<div style="font-size:0.78rem;color:var(--muted);">${r.Satker}</div></td>
+            <td>${r.Tanggal_Berakhir}<div style="font-size:0.74rem;color:var(--muted);">${al.days} hari lagi</div></td>
+            <td><span class="badge ${al.cls}">${al.label}</span></td>
+            <td>${r.Status_KS}</td>
+            <td><strong>${r.Progres_Pct}%</strong><div style="font-size:0.74rem;color:var(--muted);">${r.Keuangan}</div></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderCalendar() {
+      const sk = document.getElementById("skFilter").value;
+      const events = calendarEvents.filter(e => sk === "ALL" || e.kode === sk || e.kode === "ALL_SK");
+      const monthNames = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+      document.getElementById("calMonthLabel").textContent = `${monthNames[viewMonth]} ${viewYear}`;
+
+      const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const dows = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+      let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="cal-cell muted"></div>`;
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${viewYear}-${String(viewMonth + 1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+        const dayEvs = events.filter(e => e.date === iso);
+        html += `<div class="cal-cell"><div class="cal-day">${day}</div>` +
+          dayEvs.map(ev => `<div class="event-chip ${ev.cls}" onclick="openEventModal('${iso}','${encodeURIComponent(ev.title)}')">${ev.time} • ${ev.title}</div>`).join("") +
+          `</div>`;
+      }
+      document.getElementById("calGrid").innerHTML = html;
+    }
+
+    function openRegistryModal(idx) {
+      const r = getFilteredData()[idx];
+      if (!r) return;
+      document.getElementById("modalTitle").textContent = `${r.ID_KS} — ${r.Judul_Kerja_Sama}`;
+      document.getElementById("modalSubtitle").textContent = `${r.Kode_SK} • ${r.Jenis_Instrumen} • Status: ${r.Status_KS}`;
+      document.getElementById("modalMeta").innerHTML = `
+        <div class="meta-box"><small>Mitra</small>${r.Mitra}</div>
+        <div class="meta-box"><small>Satker Utama</small>${r.Satker}</div>
+        <div class="meta-box"><small>PIC Internal</small>${r.PIC_Internal}</div>
+        <div class="meta-box"><small>Tanggal Berakhir</small>${r.Tanggal_Berakhir}</div>
+      `;
+      document.getElementById("modalExtra").innerHTML = `
+        <p><strong>Outcome Teknis:</strong> ${r.Outcome} (${r.Progres_Pct}%)</p>
+        <p style="margin-bottom:0;"><strong>Keuangan / Realisasi:</strong> ${r.Keuangan}</p>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function openEventModal(date, encodedTitle) {
+      const title = decodeURIComponent(encodedTitle);
+      const ev = calendarEvents.find(e => e.date === date && e.title === title);
+      if (!ev) return;
+      document.getElementById("modalTitle").textContent = ev.title;
+      document.getElementById("modalSubtitle").textContent = `${ev.date} • ${ev.time} WIB`;
+      document.getElementById("modalMeta").innerHTML = `
+        <div class="meta-box"><small>Kategori</small>${ev.kode}</div>
+        <div class="meta-box"><small>PIC</small>${ev.pic}</div>
+      `;
+      document.getElementById("modalExtra").innerHTML = `<p style="margin-bottom:0;">${ev.desc}</p>`;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal(e) {
+      if (!e || e.target.id === "modalBackdrop") {
+        document.getElementById("modalBackdrop").classList.remove("open");
+      }
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById("tabRegistry").classList.toggle("active", tab === "registry");
+      document.getElementById("tabCalendar").classList.toggle("active", tab === "calendar");
+      document.getElementById("registryPanel").classList.toggle("hidden", tab !== "registry");
+      document.getElementById("calendarPanel").classList.toggle("hidden", tab !== "calendar");
+      render();
+    }
+
+    function shiftMonth(delta) {
+      viewMonth += delta;
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      renderCalendar();
+    }
+    function resetMonth() { viewYear = 2027; viewMonth = 0; renderCalendar(); }
+
+    function exportCSV() {
+      const headers = ["ID_KS","Kode_SK","Judul_Kerja_Sama","Jenis_Instrumen","Mitra","Satker","Tanggal_Berakhir","Status_KS","PIC_Internal","Progres_Pct"];
+      const lines = [headers.join(",")].concat(
+        registryData.map(r => headers.map(h => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))
+      );
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "MASTER_KERJA_SAMA_KLIK.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importCSV(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const lines = reader.result.split(/\r?\n/).filter(Boolean);
+        if (lines.length < 2) return;
+        const headers = lines[0].split(",").map(h => h.trim().replace(/^"|"$/g, ""));
+        const parsed = lines.slice(1).map(line => {
+          const vals = line.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || [];
+          const obj = {};
+          headers.forEach((h, idx) => obj[h] = (vals[idx] || "").replace(/^"|"$/g, "").replace(/""/g, '"'));
+          return {
+            ID_KS: obj.ID_KS || "KS-NEW",
+            Kode_SK: obj.Kode_SK || "SK_BILATERAL",
+            Judul_Kerja_Sama: obj.Judul_Kerja_Sama || "Tanpa Judul",
+            Jenis_Instrumen: obj.Jenis_Instrumen || "MoU",
+            Mitra: obj.Mitra || "-",
+            Satker: obj.Satker || "-",
+            Tanggal_Berakhir: obj.Tanggal_Berakhir || "2027-12-31",
+            Status_KS: obj.Status_KS || "Aktif",
+            PIC_Internal: obj.PIC_Internal || "klik@esdm.go.id",
+            Progres_Pct: Number(obj.Progres_Pct || 0),
+            Outcome: obj.Outcome || "Diimpor dari CSV",
+            Keuangan: obj.Keuangan || "-"
+          };
+        });
+        registryData.splice(0, registryData.length, ...parsed);
+        render();
+      };
+      reader.readAsText(file);
+    }
+
+    function render() {
+      const rows = getFilteredData();
+      renderKPIs(rows);
+      renderRegistry(rows);
+      renderCalendar();
+    }
+
+    render();
+  </script>
+</body>
+</html>
