@@ -56,13 +56,13 @@
       border-radius: 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
     .brand img {
       width: 100%;
-      max-height: 48px;
+      height: auto;
+      max-height: 82px;
       object-fit: contain;
-      object-position: left center;
       display: block;
     }
     .brand-meta small {
@@ -130,9 +130,28 @@
       top: 0;
       z-index: 20;
     }
+    .header-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     header h1 { margin: 0; font-size: 1.15rem; }
     header p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
-    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .global-search-wrap { position: relative; display: flex; align-items: center; }
+    .global-search-wrap input[type="search"] {
+      min-width: 265px;
+      background: var(--surface);
+      border-color: #cbd5e1;
+      padding-right: 28px;
+    }
+    .clear-search-btn {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 2px 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
 
     button, .btn-label {
       border: 1px solid var(--border);
@@ -208,7 +227,7 @@
       font-size: 0.85rem;
       font-family: inherit;
     }
-    input[type="search"] { min-width: 240px; }
+    input[type="search"] { min-width: 220px; }
     textarea { width: 100%; min-height: 76px; resize: vertical; }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
@@ -266,6 +285,7 @@
       padding: 8px;
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
+      cursor: pointer;
     }
     .cal-cell.muted { background: #f8fafc; color: #94a3b8; }
     .cal-day { font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
@@ -313,6 +333,7 @@
       nav { flex-direction: row; flex-wrap: wrap; }
       .nav-btn { width: auto; flex: 1 1 180px; }
       .form-grid, .detail-grid { grid-template-columns: 1fr; }
+      .global-search-wrap input[type="search"] { min-width: 190px; }
     }
   </style>
 </head>
@@ -361,12 +382,18 @@
 
   <div class="shell">
     <header>
-      <div>
-        <h1 id="pageTitle">Home — Dashboard Kerja Sama</h1>
-        <p id="pageSubtitle">Ringkasan lintas SubKoordinator: Bilateral, Regional &amp; Multilateral, Hibah, dan Dalam Negeri</p>
+      <div class="header-left">
+        <button id="backBtn" onclick="goBack()" title="Kembali ke halaman sebelumnya">← Kembali</button>
+        <div>
+          <h1 id="pageTitle">Home — Dashboard Kerja Sama</h1>
+          <p id="pageSubtitle">Ringkasan lintas SubKoordinator: Bilateral, Regional &amp; Multilateral, Hibah, dan Dalam Negeri</p>
+        </div>
       </div>
       <div class="header-actions" id="headerActions">
-        <button class="primary" onclick="openPrimaryAdd()">+ Tambah Data</button>
+        <div class="global-search-wrap">
+          <input id="globalSearch" type="search" placeholder="Cari semua kerja sama..." oninput="onGlobalSearch()" />
+          <button type="button" class="clear-search-btn" onclick="clearGlobalSearch()" title="Bersihkan pencarian">×</button>
+        </div>
         <button onclick="exportCurrentCSV()">Export CSV</button>
         <label class="btn-label" for="csvFile">Import CSV</label>
         <input id="csvFile" type="file" accept=".csv" class="hidden" onchange="importCSV(event)" />
@@ -375,6 +402,35 @@
     </header>
 
     <main>
+      <!-- PENCARIAN GLOBAL LINTAS KATEGORI -->
+      <section id="page-search" class="hidden">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <span id="globalSearchLabel" style="font-size:0.9rem;font-weight:700;"></span>
+          </div>
+          <div class="toolbar-right">
+            <button onclick="clearGlobalSearch()">Tutup Hasil Pencarian</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID_KS</th>
+                <th>Kategori</th>
+                <th>Kawasan</th>
+                <th>Mitra / Forum</th>
+                <th>Judul Kerja Sama</th>
+                <th>Berakhir</th>
+                <th>Alert</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="globalSearchBody"></tbody>
+          </table>
+        </div>
+      </section>
+
       <!-- HOME -->
       <section id="page-home">
         <div class="kpi-grid" id="homeKpis"></div>
@@ -441,6 +497,7 @@
               <option value="asc">Naik (A-Z / Terdekat)</option>
               <option value="desc">Turun (Z-A / Terjauh)</option>
             </select>
+            <button class="primary" onclick="openFormModal(null)">+ Tambah</button>
           </div>
           <div class="toolbar-right">
             <span id="tableCountLabel" style="font-size:0.83rem;color:var(--muted);font-weight:600;"></span>
@@ -493,6 +550,7 @@
               <button onclick="shiftMonth(-1)">← Prev</button>
               <button onclick="resetMonth()">Jan 2027</button>
               <button onclick="shiftMonth(1)">Next →</button>
+              <button class="primary" onclick="openEventFormModal(null)">+ Tambah Event</button>
             </div>
           </div>
           <div class="cal-grid" id="calGrid"></div>
@@ -608,8 +666,8 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "KLIK_MASTER_KS_V2";
-    const EVENTS_KEY  = "KLIK_KALENDER_EVENTS_V2";
+    const STORAGE_KEY = "KLIK_MASTER_KS_V3";
+    const EVENTS_KEY  = "KLIK_KALENDER_EVENTS_V3";
 
     const SEED_DATA = [
       { ID_KS:"KS-BIL-2023-001", Kategori_KS:"Bilateral", Kawasan:"Afrika", Mitra:"Aljazair", Judul_Kerja_Sama:"Agreement on Energy and Mining Cooperation", Penandatangan:"Menlu RI & Menlu Aljazair", SubKoordinator:"SubKoordinator Bilateral", Tanggal_Berlaku:"2025-08-21", Tanggal_Berakhir:"2035-08-21", Status_KS:"Aktif", Progres_Pct:80, Catatan_Perkembangan:"Pemberlakuan efektif sejak 21 Agustus 2025.", Tindak_Lanjut_Rekomendasi:"Pantau operasi PIEP di Blok 405A dan agenda JTC." },
@@ -640,6 +698,8 @@
     let data = loadJson(STORAGE_KEY, SEED_DATA);
     let events = loadJson(EVENTS_KEY, SEED_EVENTS);
     let currentPage = "home";
+    let navHistory = [];
+    let searchActive = false;
     let editingId = null;
     let editingEvId = null;
     let viewYear = 2027;
@@ -691,23 +751,77 @@
       document.getElementById("cnt-events").textContent = events.length;
     }
 
-    function goPage(page) {
+    function updateBackButton() {
+      const btn = document.getElementById("backBtn");
+      btn.disabled = navHistory.length === 0;
+      btn.style.opacity = navHistory.length === 0 ? "0.45" : "1";
+    }
+
+    function goPage(page, recordHistory = true) {
+      searchActive = false;
+      if (recordHistory && page !== currentPage) navHistory.push(currentPage);
       currentPage = page;
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.page === page));
       const meta = PAGE_META[page];
       document.getElementById("pageTitle").textContent = meta.title;
       document.getElementById("pageSubtitle").textContent = meta.sub;
+      document.getElementById("page-search").classList.add("hidden");
       document.getElementById("page-home").classList.toggle("hidden", page !== "home");
       document.getElementById("page-table").classList.toggle("hidden", page === "home" || page === "calendar");
       document.getElementById("page-calendar").classList.toggle("hidden", page !== "calendar");
-      const addBtn = document.querySelector("#headerActions .primary");
-      addBtn.textContent = page === "calendar" ? "+ Tambah Event" : "+ Tambah Data";
+      updateBackButton();
       render();
     }
 
-    function openPrimaryAdd() {
-      if (currentPage === "calendar") openEventFormModal(null);
-      else openFormModal(null);
+    function goBack() {
+      if (!navHistory.length) return;
+      if (searchActive) { clearGlobalSearch(); return; }
+      const prev = navHistory.pop();
+      goPage(prev, false);
+    }
+
+    function onGlobalSearch() {
+      const q = document.getElementById("globalSearch").value.trim();
+      if (!q) {
+        if (searchActive) clearGlobalSearch();
+        return;
+      }
+      searchActive = true;
+      document.getElementById("page-home").classList.add("hidden");
+      document.getElementById("page-table").classList.add("hidden");
+      document.getElementById("page-calendar").classList.add("hidden");
+      document.getElementById("page-search").classList.remove("hidden");
+      document.getElementById("pageTitle").textContent = "Hasil Pencarian Global";
+      document.getElementById("pageSubtitle").textContent = "Mencari lintas Bilateral, Regional & Multilateral, Hibah, dan Dalam Negeri";
+      updateBackButton();
+
+      const ql = q.toLowerCase();
+      const matches = data.filter(d =>
+        `${d.ID_KS} ${d.Kategori_KS} ${d.Kawasan} ${d.Mitra} ${d.Judul_Kerja_Sama} ${d.Penandatangan} ${d.SubKoordinator} ${d.Catatan_Perkembangan}`
+          .toLowerCase().includes(ql)
+      );
+      document.getElementById("globalSearchLabel").textContent = `${matches.length} hasil untuk "${q}"`;
+      document.getElementById("globalSearchBody").innerHTML = matches.length ? matches.map(d => {
+        const al = computeAlert(d);
+        return `
+          <tr onclick="openViewModal('${esc(d.ID_KS)}')">
+            <td><strong>${esc(d.ID_KS)}</strong></td>
+            <td><span class="badge ${catBadge(d.Kategori_KS)}">${esc(d.Kategori_KS)}</span></td>
+            <td>${esc(d.Kawasan || "-")}</td>
+            <td>${esc(d.Mitra)}</td>
+            <td>${esc(d.Judul_Kerja_Sama)}</td>
+            <td>${esc(d.Tanggal_Berakhir || "-")}</td>
+            <td><span class="badge ${al.cls}">${al.label}</span></td>
+            <td>${esc(d.Status_KS)}</td>
+          </tr>
+        `;
+      }).join("") : `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">Tidak ada data kerja sama yang cocok.</td></tr>`;
+    }
+
+    function clearGlobalSearch() {
+      document.getElementById("globalSearch").value = "";
+      searchActive = false;
+      goPage(currentPage, false);
     }
 
     function renderHome() {
@@ -889,7 +1003,8 @@
       }
       saveData();
       closeModal("formBackdrop");
-      render();
+      if (searchActive) onGlobalSearch();
+      else render();
     }
 
     function deleteItem(id) {
@@ -1031,6 +1146,8 @@
 
     function render() {
       updateNavCounts();
+      updateBackButton();
+      if (searchActive) return;
       if (currentPage === "home") renderHome();
       else if (currentPage === "calendar") renderCalendar();
       else renderTablePage();
