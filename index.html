@@ -20,6 +20,8 @@
       --blue-bg: #dbeafe;
       --purple: #6d28d9;
       --purple-bg: #ede9fe;
+      --orange: #c2410c;
+      --orange-bg: #ffedd5;
       --amber: #b45309;
       --amber-bg: #fef3c7;
       --red: #b91c1c;
@@ -110,7 +112,7 @@
       border-radius: 8px;
       padding: 8px 12px;
       font-size: 0.875rem;
-      min-width: 165px;
+      min-width: 175px;
     }
     input[type="search"] { min-width: 240px; }
 
@@ -150,8 +152,8 @@
     }
     .b-hibah { background: var(--green-bg); color: var(--green); }
     .b-bilateral { background: var(--blue-bg); color: var(--blue); }
-    .b-sstc { background: var(--purple-bg); color: var(--purple); }
-    .b-default { background: #e2e8f0; color: #334155; }
+    .b-multilateral { background: var(--purple-bg); color: var(--purple); }
+    .b-dn { background: var(--orange-bg); color: var(--orange); }
     .alert-aman { background: var(--green-bg); color: var(--green); }
     .alert-h90 { background: var(--amber-bg); color: var(--amber); }
     .alert-h30, .alert-update { background: var(--red-bg); color: var(--red); }
@@ -207,7 +209,8 @@
     }
     .ev-hibah { background: var(--green-bg); color: var(--green); }
     .ev-bilateral { background: var(--blue-bg); color: var(--blue); }
-    .ev-sstc { background: var(--purple-bg); color: var(--purple); }
+    .ev-multilateral { background: var(--purple-bg); color: var(--purple); }
+    .ev-dn { background: var(--orange-bg); color: var(--orange); }
     .ev-cutoff { background: var(--red-bg); color: var(--red); }
 
     /* Modal */
@@ -242,7 +245,7 @@
   <header>
     <div>
       <h1>Dashboard Integrasi Data &amp; Kalender Kerja Sama — Biro KLIK</h1>
-      <p>Prototipe Single Source of Truth (SSOT) lintas SK • Selaras dengan Master Registry Kerja Sama KESDM</p>
+      <p>Prototipe SSOT lintas SubKoordinator • Kategori: Bilateral, Multilateral, Dalam Negeri, Hibah</p>
     </div>
     <div class="header-actions">
       <button type="button" onclick="exportCSV()">Export CSV</button>
@@ -257,13 +260,12 @@
     <section class="toolbar">
       <div class="filters">
         <input id="searchInput" type="search" placeholder="Cari judul, ID_KS, mitra, satker..." oninput="render()" />
-        <select id="skFilter" onchange="render()">
-          <option value="ALL">Semua Kode_SK</option>
-          <option value="SK_HIBAH">SK_HIBAH</option>
-          <option value="SK_BILATERAL">SK_BILATERAL</option>
-          <option value="SK_SSTC">SK_SSTC</option>
-          <option value="SK_MULTILATERAL">SK_MULTILATERAL</option>
-          <option value="SK_DN">SK_DN</option>
+        <select id="katFilter" onchange="render()">
+          <option value="ALL">Semua Kategori_KS</option>
+          <option value="Bilateral">Bilateral</option>
+          <option value="Multilateral">Multilateral</option>
+          <option value="Dalam Negeri">Dalam Negeri</option>
+          <option value="Hibah">Hibah</option>
         </select>
         <select id="statusFilter" onchange="render()">
           <option value="ALL">Semua Status_KS</option>
@@ -286,7 +288,7 @@
           <thead>
             <tr>
               <th>ID_KS</th>
-              <th>Kode_SK</th>
+              <th>Kategori_KS</th>
               <th>Judul Kerja Sama</th>
               <th>Mitra &amp; Satker</th>
               <th>Berakhir</th>
@@ -305,9 +307,10 @@
         <div>
           <strong id="calMonthLabel" style="font-size: 1.05rem;"></strong>
           <div class="legend" style="margin-top: 6px;">
-            <span><i class="dot" style="background: var(--green);"></i> SK_HIBAH</span>
-            <span><i class="dot" style="background: var(--blue);"></i> SK_BILATERAL</span>
-            <span><i class="dot" style="background: var(--purple);"></i> SK_SSTC / Multilateral</span>
+            <span><i class="dot" style="background: var(--blue);"></i> Bilateral</span>
+            <span><i class="dot" style="background: var(--purple);"></i> Multilateral</span>
+            <span><i class="dot" style="background: var(--orange);"></i> Dalam Negeri</span>
+            <span><i class="dot" style="background: var(--green);"></i> Hibah</span>
             <span><i class="dot" style="background: var(--red);"></i> Cut-off / Alert</span>
           </div>
         </div>
@@ -337,7 +340,7 @@
     const registryData = [
       {
         ID_KS: "KS-HIB-2026-001",
-        Kode_SK: "SK_HIBAH",
+        Kategori_KS: "Hibah",
         Judul_Kerja_Sama: "Energy Hub 2.0: Green Energy Top-up",
         Jenis_Instrumen: "Grant Agreement",
         Mitra: "GIZ (Jerman)",
@@ -351,7 +354,7 @@
       },
       {
         ID_KS: "KS-BIL-2026-002",
-        Kode_SK: "SK_BILATERAL",
+        Kategori_KS: "Bilateral",
         Judul_Kerja_Sama: "Kerja Sama Transisi Energi & Ketenagalistrikan RI-Korea",
         Jenis_Instrumen: "MoU",
         Mitra: "MOTIE (Korea Selatan)",
@@ -364,18 +367,32 @@
         Keuangan: "Non-Hibah / Teknis"
       },
       {
-        ID_KS: "KS-SST-2026-003",
-        Kode_SK: "SK_SSTC",
+        ID_KS: "KS-MLT-2026-003",
+        Kategori_KS: "Multilateral",
         Judul_Kerja_Sama: "Indonesia-Cambodia-Germany SSTC Decentralized Renewable Energy",
         Jenis_Instrumen: "IA",
         Mitra: "MME (Kamboja)",
         Satker: "PPSDM KEBTKE",
         Tanggal_Berakhir: "2027-03-01",
         Status_KS: "Aktif",
-        PIC_Internal: "sstc@esdm.go.id",
+        PIC_Internal: "multilateral@esdm.go.id",
         Progres_Pct: 60,
         Outcome: "Workshop teknis DRE untuk delegasi Kamboja",
         Keuangan: "Co-financing / Kapasitas"
+      },
+      {
+        ID_KS: "KS-DN-2026-004",
+        Kategori_KS: "Dalam Negeri",
+        Judul_Kerja_Sama: "Sinergi Pengembangan Energi Baru Terbarukan Daerah",
+        Jenis_Instrumen: "PKS",
+        Mitra: "K/L / Pemda",
+        Satker: "Ditjen EBTKE",
+        Tanggal_Berakhir: "2028-06-30",
+        Status_KS: "Aktif",
+        PIC_Internal: "dn@esdm.go.id",
+        Progres_Pct: 50,
+        Outcome: "Pendampingan teknis dan pertukaran data EBT daerah",
+        Keuangan: "APBN / Sinergi Program"
       }
     ];
 
@@ -383,44 +400,52 @@
       {
         date: "2027-01-12",
         time: "09:00–11:00",
-        kode: "SK_HIBAH",
+        kategori: "Hibah",
         cls: "ev-hibah",
-        title: "[SK_HIBAH] Monev Triwulan - Energy Hub 2.0 GIZ (Ditjen EBTKE)",
-        pic: "hibah@esdm.go.id",
+        title: "[Hibah] Monev Triwulan - Energy Hub 2.0 GIZ (Ditjen EBTKE)",
+        pic: "SubKoordinator Hibah",
         desc: "Tinjauan progres Q1 2027 & realisasi anggaran pada Master Registry."
       },
       {
         date: "2027-01-25",
         time: "08:00–17:00",
-        kode: "ALL_SK",
+        kategori: "ALL",
         cls: "ev-cutoff",
-        title: "[ALL_SK] Cut-off Update Data Bulanan Master Registry",
-        pic: "admin.klik@esdm.go.id",
+        title: "[ALL] Cut-off Update Data Bulanan Master Registry",
+        pic: "Seluruh SubKoordinator",
         desc: "Batas akhir pembaruan Status_KS dan OUTCOME_TEKNIS sebelum paparan pimpinan."
       },
       {
         date: "2027-01-25",
         time: "13:30–15:30",
-        kode: "SK_BILATERAL",
+        kategori: "Bilateral",
         cls: "ev-bilateral",
-        title: "[SK_BILATERAL] Joint Working Group - RI-Korea MOTIE (Ditjen Gatrik)",
-        pic: "bilateral@esdm.go.id",
+        title: "[Bilateral] Joint Working Group - RI-Korea MOTIE (Ditjen Gatrik)",
+        pic: "SubKoordinator Bilateral",
         desc: "Pembahasan perpanjangan MoU (mendekati ambang alert masa berlaku)."
       },
       {
         date: "2027-02-05",
         time: "10:00–11:30",
-        kode: "SK_SSTC",
-        cls: "ev-sstc",
-        title: "[SK_SSTC] Rapat Koordinasi - Indonesia-Cambodia-Germany DRE (PPSDM KEBTKE)",
-        pic: "sstc@esdm.go.id",
+        kategori: "Multilateral",
+        cls: "ev-multilateral",
+        title: "[Multilateral] Rapat Koordinasi - Indonesia-Cambodia-Germany DRE (PPSDM KEBTKE)",
+        pic: "SubKoordinator Multilateral",
         desc: "Finalisasi jadwal pelatihan teknis delegasi Kamboja."
+      },
+      {
+        date: "2027-02-12",
+        time: "09:30–11:00",
+        kategori: "Dalam Negeri",
+        cls: "ev-dn",
+        title: "[Dalam Negeri] Koordinasi PKS - Pengembangan EBT Daerah (Ditjen EBTKE)",
+        pic: "SubKoordinator Dalam Negeri",
+        desc: "Sinkronisasi rencana kerja sama dan pertukaran data EBT dengan Pemda."
       }
     ];
 
-    let currentTab = "registry";
     let viewYear = 2027;
-    let viewMonth = 0; // Jan 2027
+    let viewMonth = 0;
 
     function computeAlert(item) {
       const today = new Date();
@@ -432,22 +457,23 @@
       return { label: "AMAN", cls: "alert-aman", days: diffDays };
     }
 
-    function skBadgeClass(kode) {
-      if (kode === "SK_HIBAH") return "b-hibah";
-      if (kode === "SK_BILATERAL") return "b-bilateral";
-      if (kode === "SK_SSTC" || kode === "SK_MULTILATERAL") return "b-sstc";
-      return "b-default";
+    function katBadgeClass(kat) {
+      if (kat === "Hibah") return "b-hibah";
+      if (kat === "Bilateral") return "b-bilateral";
+      if (kat === "Multilateral") return "b-multilateral";
+      if (kat === "Dalam Negeri") return "b-dn";
+      return "b-bilateral";
     }
 
     function getFilteredData() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const sk = document.getElementById("skFilter").value;
+      const kat = document.getElementById("katFilter").value;
       const st = document.getElementById("statusFilter").value;
       return registryData.filter(d => {
-        const matchSk = sk === "ALL" || d.Kode_SK === sk;
+        const matchKat = kat === "ALL" || d.Kategori_KS === kat;
         const matchSt = st === "ALL" || d.Status_KS === st;
-        const hay = `${d.ID_KS} ${d.Kode_SK} ${d.Judul_Kerja_Sama} ${d.Mitra} ${d.Satker}`.toLowerCase();
-        return matchSk && matchSt && (!q || hay.includes(q));
+        const hay = `${d.ID_KS} ${d.Kategori_KS} ${d.Judul_Kerja_Sama} ${d.Mitra} ${d.Satker}`.toLowerCase();
+        return matchKat && matchSt && (!q || hay.includes(q));
       });
     }
 
@@ -476,7 +502,7 @@
         return `
           <tr onclick="openRegistryModal(${i})">
             <td><strong>${r.ID_KS}</strong><div style="font-size:0.75rem;color:var(--muted);">${r.Jenis_Instrumen}</div></td>
-            <td><span class="badge ${skBadgeClass(r.Kode_SK)}">${r.Kode_SK}</span></td>
+            <td><span class="badge ${katBadgeClass(r.Kategori_KS)}">${r.Kategori_KS}</span></td>
             <td><strong>${r.Judul_Kerja_Sama}</strong><div style="font-size:0.78rem;color:var(--muted);">${r.Outcome}</div></td>
             <td>${r.Mitra}<div style="font-size:0.78rem;color:var(--muted);">${r.Satker}</div></td>
             <td>${r.Tanggal_Berakhir}<div style="font-size:0.74rem;color:var(--muted);">${al.days} hari lagi</div></td>
@@ -489,8 +515,8 @@
     }
 
     function renderCalendar() {
-      const sk = document.getElementById("skFilter").value;
-      const events = calendarEvents.filter(e => sk === "ALL" || e.kode === sk || e.kode === "ALL_SK");
+      const kat = document.getElementById("katFilter").value;
+      const events = calendarEvents.filter(e => kat === "ALL" || e.kategori === kat || e.kategori === "ALL");
       const monthNames = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
       document.getElementById("calMonthLabel").textContent = `${monthNames[viewMonth]} ${viewYear}`;
 
@@ -516,7 +542,7 @@
       const r = getFilteredData()[idx];
       if (!r) return;
       document.getElementById("modalTitle").textContent = `${r.ID_KS} — ${r.Judul_Kerja_Sama}`;
-      document.getElementById("modalSubtitle").textContent = `${r.Kode_SK} • ${r.Jenis_Instrumen} • Status: ${r.Status_KS}`;
+      document.getElementById("modalSubtitle").textContent = `${r.Kategori_KS} • ${r.Jenis_Instrumen} • Status: ${r.Status_KS}`;
       document.getElementById("modalMeta").innerHTML = `
         <div class="meta-box"><small>Mitra</small>${r.Mitra}</div>
         <div class="meta-box"><small>Satker Utama</small>${r.Satker}</div>
@@ -537,8 +563,8 @@
       document.getElementById("modalTitle").textContent = ev.title;
       document.getElementById("modalSubtitle").textContent = `${ev.date} • ${ev.time} WIB`;
       document.getElementById("modalMeta").innerHTML = `
-        <div class="meta-box"><small>Kategori</small>${ev.kode}</div>
-        <div class="meta-box"><small>PIC</small>${ev.pic}</div>
+        <div class="meta-box"><small>Kategori</small>${ev.kategori}</div>
+        <div class="meta-box"><small>Pengampu</small>${ev.pic}</div>
       `;
       document.getElementById("modalExtra").innerHTML = `<p style="margin-bottom:0;">${ev.desc}</p>`;
       document.getElementById("modalBackdrop").classList.add("open");
@@ -551,7 +577,6 @@
     }
 
     function switchTab(tab) {
-      currentTab = tab;
       document.getElementById("tabRegistry").classList.toggle("active", tab === "registry");
       document.getElementById("tabCalendar").classList.toggle("active", tab === "calendar");
       document.getElementById("registryPanel").classList.toggle("hidden", tab !== "registry");
@@ -568,7 +593,7 @@
     function resetMonth() { viewYear = 2027; viewMonth = 0; renderCalendar(); }
 
     function exportCSV() {
-      const headers = ["ID_KS","Kode_SK","Judul_Kerja_Sama","Jenis_Instrumen","Mitra","Satker","Tanggal_Berakhir","Status_KS","PIC_Internal","Progres_Pct"];
+      const headers = ["ID_KS","Kategori_KS","Judul_Kerja_Sama","Jenis_Instrumen","Mitra","Satker","Tanggal_Berakhir","Status_KS","PIC_Internal","Progres_Pct"];
       const lines = [headers.join(",")].concat(
         registryData.map(r => headers.map(h => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))
       );
@@ -595,7 +620,7 @@
           headers.forEach((h, idx) => obj[h] = (vals[idx] || "").replace(/^"|"$/g, "").replace(/""/g, '"'));
           return {
             ID_KS: obj.ID_KS || "KS-NEW",
-            Kode_SK: obj.Kode_SK || "SK_BILATERAL",
+            Kategori_KS: obj.Kategori_KS || "Bilateral",
             Judul_Kerja_Sama: obj.Judul_Kerja_Sama || "Tanpa Judul",
             Jenis_Instrumen: obj.Jenis_Instrumen || "MoU",
             Mitra: obj.Mitra || "-",
