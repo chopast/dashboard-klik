@@ -3,31 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Integrasi Data & Kalender Kerja Sama — Biro KLIK KESDM</title>
+  <title>Master Kerja Sama Biro KLIK — KESDM</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f1f5f9;
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
+      --surface-2: #f8fafc;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
       --primary: #0f4c81;
-      --primary-soft: #e6f0fa;
-      --green: #15803d;
-      --green-bg: #dcfce7;
-      --blue: #1d4ed8;
-      --blue-bg: #dbeafe;
-      --purple: #6d28d9;
-      --purple-bg: #ede9fe;
-      --orange: #c2410c;
-      --orange-bg: #ffedd5;
-      --amber: #b45309;
-      --amber-bg: #fef3c7;
-      --red: #b91c1c;
-      --red-bg: #fee2e2;
+      --primary-ink: #ffffff;
+      --primary-soft: #e0effa;
+      --accent: #0f766e;
+      --green-bg: #dcfce7; --green: #15803d;
+      --blue-bg: #dbeafe; --blue: #1d4ed8;
+      --purple-bg: #ede9fe; --purple: #6d28d9;
+      --orange-bg: #ffedd5; --orange: #c2410c;
+      --amber-bg: #fef3c7; --amber: #b45309;
+      --red-bg: #fee2e2; --red: #b91c1c;
       --radius: 12px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; }
@@ -36,616 +32,750 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    aside {
+      width: 268px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #0b2f52 0%, #0f4c81 100%);
+      color: #fff;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .brand { padding: 4px 10px; }
+    .brand small { display: block; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.78; }
+    .brand strong { font-size: 1.05rem; display: block; margin-top: 2px; }
+
+    nav { display: flex; flex-direction: column; gap: 6px; }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: rgba(255,255,255,0.86);
+      border: 1px solid transparent;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .nav-btn.active { background: #fff; color: var(--primary); }
+    .nav-count {
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+    }
+    .nav-btn.active .nav-count { background: var(--primary-soft); color: var(--primary); }
+
+    .aside-footer {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.1);
+      font-size: 0.78rem;
       line-height: 1.45;
     }
 
+    /* Main Area */
+    .shell { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     header {
-      background: linear-gradient(135deg, #0b2f52 0%, #0f4c81 60%, #166534 100%);
-      color: #fff;
-      padding: 20px 28px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 12px;
       align-items: center;
       justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    header h1 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
-    header p { margin: 4px 0 0; font-size: 0.875rem; opacity: 0.88; }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    header p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     button, .btn-label {
-      border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-    button:hover, .btn-label:hover { background: rgba(255,255,255,0.24); }
-    button.secondary {
+      border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      border-color: var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
     }
-    button.secondary:hover { background: var(--surface-alt); }
+    button:hover, .btn-label:hover { background: var(--surface-2); }
+    button.primary { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+    button.primary:hover { opacity: 0.92; }
+    button.danger { color: var(--red); border-color: #fecaca; background: #fff5f5; }
+    button.sm { padding: 5px 9px; font-size: 0.77rem; }
 
-    main { max-width: 1320px; margin: 22px auto; padding: 0 20px 40px; }
+    main { padding: 22px 24px 48px; max-width: 1400px; width: 100%; margin: 0 auto; }
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 14px;
       margin-bottom: 18px;
     }
-    .kpi-card {
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px 18px;
       box-shadow: var(--shadow);
     }
-    .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
-    .kpi-value { font-size: 1.75rem; font-weight: 700; margin-top: 6px; }
-    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .kpi-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 1.7rem; font-weight: 800; margin-top: 6px; }
+    .kpi-note { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .card h2 { margin: 0 0 12px; font-size: 1rem; }
+
+    .bar-row { margin-bottom: 12px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 5px; }
+    .bar-track { height: 9px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
 
     .toolbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
+      margin-bottom: 14px;
     }
-    .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    select, input[type="search"] {
+    .toolbar-left, .toolbar-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input, select, textarea {
       border: 1px solid var(--border);
-      background: var(--surface-alt);
+      background: var(--surface-2);
       color: var(--text);
       border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.875rem;
-      min-width: 175px;
+      padding: 8px 11px;
+      font-size: 0.85rem;
+      font-family: inherit;
     }
     input[type="search"] { min-width: 240px; }
+    textarea { width: 100%; min-height: 76px; resize: vertical; }
 
-    .tabs { display: flex; gap: 6px; background: var(--surface-alt); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
-    .tab-btn {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      padding: 7px 14px;
-      border-radius: 7px;
-      font-weight: 600;
-    }
-    .tab-btn.active { background: var(--primary); color: #fff; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .actions-cell { white-space: nowrap; display: flex; gap: 5px; }
 
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+    .b-bil { background: var(--blue-bg); color: var(--blue); }
+    .b-mlt { background: var(--purple-bg); color: var(--purple); }
+    .b-hib { background: var(--green-bg); color: var(--green); }
+    .b-dn  { background: var(--orange-bg); color: var(--orange); }
+    .a-ok  { background: var(--green-bg); color: var(--green); }
+    .a-90  { background: var(--amber-bg); color: var(--amber); }
+    .a-30, .a-exp { background: var(--red-bg); color: var(--red); }
 
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-    th { background: var(--surface-alt); color: var(--muted); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; position: sticky; top: 0; }
-    tbody tr { cursor: pointer; transition: background 0.12s; }
-    tbody tr:hover { background: var(--primary-soft); }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      white-space: nowrap;
+    /* Modal & Drawer */
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 60;
     }
-    .b-hibah { background: var(--green-bg); color: var(--green); }
-    .b-bilateral { background: var(--blue-bg); color: var(--blue); }
-    .b-multilateral { background: var(--purple-bg); color: var(--purple); }
-    .b-dn { background: var(--orange-bg); color: var(--orange); }
-    .alert-aman { background: var(--green-bg); color: var(--green); }
-    .alert-h90 { background: var(--amber-bg); color: var(--amber); }
-    .alert-h30, .alert-update { background: var(--red-bg); color: var(--red); }
-
-    /* Kalender */
-    .cal-header {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-    }
-    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--muted); }
-    .legend span { display: inline-flex; align-items: center; gap: 6px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      border-top: 1px solid var(--border);
-    }
-    .cal-dow {
-      padding: 10px;
-      text-align: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      background: var(--surface-alt);
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .cal-cell {
-      min-height: 118px;
-      padding: 8px;
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: #fff;
-    }
-    .cal-cell.muted { background: #f8fafc; color: #94a3b8; }
-    .cal-day { font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
-    .event-chip {
-      font-size: 0.73rem;
-      padding: 4px 6px;
-      border-radius: 6px;
-      margin-bottom: 5px;
-      cursor: pointer;
-      font-weight: 600;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .ev-hibah { background: var(--green-bg); color: var(--green); }
-    .ev-bilateral { background: var(--blue-bg); color: var(--blue); }
-    .ev-multilateral { background: var(--purple-bg); color: var(--purple); }
-    .ev-dn { background: var(--orange-bg); color: var(--orange); }
-    .ev-cutoff { background: var(--red-bg); color: var(--red); }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.52);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
+    .backdrop.open { display: flex; }
     .modal {
-      background: var(--surface);
-      border-radius: var(--radius);
-      max-width: 640px;
-      width: 100%;
-      padding: 22px 24px;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      background: var(--surface); border-radius: var(--radius); max-width: 720px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 22px 24px; box-shadow: 0 24px 50px rgba(15,23,42,0.28);
     }
-    .modal h3 { margin: 0 0 8px; font-size: 1.1rem; }
-    .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0; font-size: 0.86rem; }
-    .meta-box { background: var(--surface-alt); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); }
-    .meta-box small { display: block; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
-    .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+    .modal h3 { margin: 0 0 4px; font-size: 1.12rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+    .detail-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .detail-box small { display: block; font-size: 0.7rem; text-transform: uppercase; color: var(--muted); }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
     .hidden { display: none; }
+    @media (max-width: 900px) {
+      body { flex-direction: column; }
+      aside { width: 100%; height: auto; position: static; }
+      nav { flex-direction: row; flex-wrap: wrap; }
+      .nav-btn { width: auto; flex: 1 1 190px; }
+      .form-grid, .detail-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>Dashboard Integrasi Data &amp; Kalender Kerja Sama — Biro KLIK</h1>
-      <p>Prototipe SSOT lintas SubKoordinator • Kategori: Bilateral, Multilateral, Dalam Negeri, Hibah</p>
+  <aside>
+    <div class="brand">
+      <small>Biro KLIK • KESDM</small>
+      <strong>Master Kerja Sama</strong>
     </div>
-    <div class="header-actions">
-      <button type="button" onclick="exportCSV()">Export CSV</button>
-      <label class="btn-label" for="csvInput">Import CSV</label>
-      <input id="csvInput" type="file" accept=".csv" class="hidden" onchange="importCSV(event)" />
+    <nav id="navMenu">
+      <button class="nav-btn active" data-page="home" onclick="goPage('home')">
+        <span>1. Home (Dashboard)</span>
+        <span class="nav-count" id="cnt-all">0</span>
+      </button>
+      <button class="nav-btn" data-page="regional" onclick="goPage('regional')">
+        <span>2. Regional &amp; Multilateral</span>
+        <span class="nav-count" id="cnt-regional">0</span>
+      </button>
+      <button class="nav-btn" data-page="bilateral" onclick="goPage('bilateral')">
+        <span>3. Bilateral</span>
+        <span class="nav-count" id="cnt-bilateral">0</span>
+      </button>
+      <button class="nav-btn" data-page="hibah" onclick="goPage('hibah')">
+        <span>4. Hibah</span>
+        <span class="nav-count" id="cnt-hibah">0</span>
+      </button>
+      <button class="nav-btn" data-page="dn" onclick="goPage('dn')">
+        <span>5. Dalam Negeri</span>
+        <span class="nav-count" id="cnt-dn">0</span>
+      </button>
+    </nav>
+    <div class="aside-footer">
+      <strong>Mode Uji Coba GitHub Pages</strong><br />
+      Perubahan CRUD tersimpan otomatis di browser (<code>localStorage</code>). Gunakan Export CSV untuk sinkronisasi ke Google Sheets.
     </div>
-  </header>
+  </aside>
 
-  <main>
-    <section class="kpi-grid" id="kpiGrid"></section>
-
-    <section class="toolbar">
-      <div class="filters">
-        <input id="searchInput" type="search" placeholder="Cari judul, ID_KS, mitra, satker..." oninput="render()" />
-        <select id="katFilter" onchange="render()">
-          <option value="ALL">Semua Kategori_KS</option>
-          <option value="Bilateral">Bilateral</option>
-          <option value="Multilateral">Multilateral</option>
-          <option value="Dalam Negeri">Dalam Negeri</option>
-          <option value="Hibah">Hibah</option>
-        </select>
-        <select id="statusFilter" onchange="render()">
-          <option value="ALL">Semua Status_KS</option>
-          <option value="Aktif">Aktif</option>
-          <option value="Negosiasi">Negosiasi</option>
-          <option value="Draft">Draft</option>
-          <option value="Perpanjangan">Perpanjangan</option>
-          <option value="Selesai">Selesai</option>
-        </select>
+  <div class="shell">
+    <header>
+      <div>
+        <h1 id="pageTitle">Home — Dashboard Kerja Sama</h1>
+        <p id="pageSubtitle">Ringkasan lintas SubKoordinator: Bilateral, Regional &amp; Multilateral, Hibah, dan Dalam Negeri</p>
       </div>
-      <div class="tabs">
-        <button id="tabRegistry" class="tab-btn active" type="button" onclick="switchTab('registry')">Master Registry</button>
-        <button id="tabCalendar" class="tab-btn" type="button" onclick="switchTab('calendar')">Kalender Bersama</button>
+      <div class="header-actions">
+        <button class="primary" onclick="openFormModal(null)">+ Tambah Data</button>
+        <button onclick="exportCurrentCSV()">Export CSV</button>
+        <label class="btn-label" for="csvFile">Import CSV</label>
+        <input id="csvFile" type="file" accept=".csv" class="hidden" onchange="importCSV(event)" />
+        <button class="danger" onclick="resetDemoData()">Reset Data</button>
       </div>
-    </section>
+    </header>
 
-    <section id="registryPanel" class="panel">
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID_KS</th>
-              <th>Kategori_KS</th>
-              <th>Judul Kerja Sama</th>
-              <th>Mitra &amp; Satker</th>
-              <th>Berakhir</th>
-              <th>Alert</th>
-              <th>Status</th>
-              <th>Progres / Keuangan</th>
-            </tr>
-          </thead>
-          <tbody id="registryBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="calendarPanel" class="panel hidden">
-      <div class="cal-header">
-        <div>
-          <strong id="calMonthLabel" style="font-size: 1.05rem;"></strong>
-          <div class="legend" style="margin-top: 6px;">
-            <span><i class="dot" style="background: var(--blue);"></i> Bilateral</span>
-            <span><i class="dot" style="background: var(--purple);"></i> Multilateral</span>
-            <span><i class="dot" style="background: var(--orange);"></i> Dalam Negeri</span>
-            <span><i class="dot" style="background: var(--green);"></i> Hibah</span>
-            <span><i class="dot" style="background: var(--red);"></i> Cut-off / Alert</span>
+    <main>
+      <!-- HALAMAN 1: HOME -->
+      <section id="page-home">
+        <div class="kpi-grid" id="homeKpis"></div>
+        <div class="grid-2">
+          <div class="card">
+            <h2>Rekap per Kategori Kerja Sama</h2>
+            <div id="categoryBars"></div>
+          </div>
+          <div class="card">
+            <h2>Agenda &amp; Cut-off Terdekat</h2>
+            <div id="agendaList"></div>
           </div>
         </div>
-        <div style="display: flex; gap: 8px;">
-          <button type="button" class="secondary" onclick="shiftMonth(-1)">← Prev</button>
-          <button type="button" class="secondary" onclick="resetMonth()">Jan 2027</button>
-          <button type="button" class="secondary" onclick="shiftMonth(1)">Next →</button>
+        <div class="card">
+          <h2>Radar Masa Berlaku &amp; Tindak Lanjut Prioritas</h2>
+          <div class="table-wrap" style="margin-top:10px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID_KS</th>
+                  <th>Kategori</th>
+                  <th>Mitra / Forum</th>
+                  <th>Judul</th>
+                  <th>Berakhir</th>
+                  <th>Alert</th>
+                  <th>Tindak Lanjut</th>
+                </tr>
+              </thead>
+              <tbody id="radarBody"></tbody>
+            </table>
+          </div>
         </div>
-      </div>
-      <div class="cal-grid" id="calGrid"></div>
-    </section>
-  </main>
+      </section>
 
-  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+      <!-- HALAMAN 2-5: TABEL CRUD -->
+      <section id="page-table" class="hidden">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input id="searchBox" type="search" placeholder="Find/Search: ID, mitra, judul, kawasan..." oninput="renderTablePage()" />
+            <select id="statusFilter" onchange="renderTablePage()">
+              <option value="ALL">Semua Status</option>
+              <option value="Aktif">Aktif</option>
+              <option value="Negosiasi">Negosiasi</option>
+              <option value="Draft">Draft</option>
+              <option value="Perpanjangan">Perpanjangan</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Dibatalkan">Dibatalkan</option>
+            </select>
+            <select id="alertFilter" onchange="renderTablePage()">
+              <option value="ALL">Semua Alert</option>
+              <option value="AMAN">AMAN</option>
+              <option value="ALERT H-90">ALERT H-90</option>
+              <option value="ALERT H-30">ALERT H-30</option>
+              <option value="PERLU UPDATE">PERLU UPDATE</option>
+            </select>
+            <select id="sortField" onchange="renderTablePage()">
+              <option value="ID_KS">Sort: ID_KS</option>
+              <option value="Mitra">Sort: Mitra/Forum</option>
+              <option value="Tanggal_Berakhir">Sort: Tanggal Berakhir</option>
+              <option value="Status_KS">Sort: Status</option>
+              <option value="Progres_Pct">Sort: Progres (%)</option>
+            </select>
+            <select id="sortDir" onchange="renderTablePage()">
+              <option value="asc">Naik (A-Z / Terdekat)</option>
+              <option value="desc">Turun (Z-A / Terjauh)</option>
+            </select>
+          </div>
+          <div class="toolbar-right">
+            <span id="tableCountLabel" style="font-size:0.83rem;color:var(--muted);font-weight:600;"></span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID_KS</th>
+                <th>Kawasan</th>
+                <th>Mitra / Forum</th>
+                <th>Judul Kerja Sama</th>
+                <th>Berlaku / Berakhir</th>
+                <th>Alert</th>
+                <th>Status</th>
+                <th>Progres</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="crudBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL VIEW -->
+  <div class="backdrop" id="viewBackdrop" onclick="closeBackdrop(event, 'viewBackdrop')">
     <div class="modal" onclick="event.stopPropagation()">
-      <h3 id="modalTitle"></h3>
-      <div id="modalSubtitle" style="color: var(--muted); font-size: 0.85rem;"></div>
-      <div class="meta-grid" id="modalMeta"></div>
-      <div id="modalExtra" style="font-size: 0.86rem;"></div>
-      <div class="modal-footer">
-        <button type="button" class="secondary" onclick="closeModal()">Tutup</button>
+      <h3 id="viewTitle"></h3>
+      <div id="viewSub" style="color:var(--muted);font-size:0.84rem;"></div>
+      <div class="detail-grid" id="viewGrid"></div>
+      <div class="detail-box" style="margin-bottom:10px;"><small>Catatan Perkembangan</small><div id="viewNotes"></div></div>
+      <div class="detail-box"><small>Tindak Lanjut / Rekomendasi</small><div id="viewFollowup"></div></div>
+      <div class="modal-foot">
+        <button onclick="closeModal('viewBackdrop')">Tutup</button>
+        <button class="primary" id="viewEditBtn">Edit Data</button>
       </div>
     </div>
   </div>
 
+  <!-- MODAL CREATE / EDIT -->
+  <div class="backdrop" id="formBackdrop" onclick="closeBackdrop(event, 'formBackdrop')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3 id="formTitle">Tambah Kerja Sama</h3>
+      <form id="ksForm" onsubmit="saveForm(event)">
+        <div class="form-grid">
+          <div class="form-field">
+            <label>ID_KS *</label>
+            <input name="ID_KS" required placeholder="KS-BIL-2026-010" />
+          </div>
+          <div class="form-field">
+            <label>Kategori_KS *</label>
+            <select name="Kategori_KS" required>
+              <option value="Bilateral">Bilateral</option>
+              <option value="Multilateral">Multilateral</option>
+              <option value="Hibah">Hibah</option>
+              <option value="Dalam Negeri">Dalam Negeri</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Kawasan / Forum</label>
+            <input name="Kawasan" placeholder="Afrika / Regional / Nasional" />
+          </div>
+          <div class="form-field">
+            <label>Mitra / Forum *</label>
+            <input name="Mitra" required placeholder="Contoh: GIZ / Kenya / G20" />
+          </div>
+          <div class="form-field full">
+            <label>Judul Kerja Sama *</label>
+            <input name="Judul_Kerja_Sama" required />
+          </div>
+          <div class="form-field">
+            <label>Penandatangan</label>
+            <input name="Penandatangan" />
+          </div>
+          <div class="form-field">
+            <label>SubKoordinator Pengampu</label>
+            <input name="SubKoordinator" placeholder="SubKoordinator Bilateral" />
+          </div>
+          <div class="form-field">
+            <label>Tanggal Berlaku</label>
+            <input type="date" name="Tanggal_Berlaku" />
+          </div>
+          <div class="form-field">
+            <label>Tanggal Berakhir</label>
+            <input type="date" name="Tanggal_Berakhir" />
+          </div>
+          <div class="form-field">
+            <label>Status_KS *</label>
+            <select name="Status_KS" required>
+              <option value="Aktif">Aktif</option>
+              <option value="Negosiasi">Negosiasi</option>
+              <option value="Draft">Draft</option>
+              <option value="Perpanjangan">Perpanjangan</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Dibatalkan">Dibatalkan</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Progres (%)</label>
+            <input type="number" min="0" max="100" name="Progres_Pct" value="0" />
+          </div>
+          <div class="form-field full">
+            <label>Catatan Perkembangan</label>
+            <textarea name="Catatan_Perkembangan"></textarea>
+          </div>
+          <div class="form-field full">
+            <label>Tindak Lanjut / Rekomendasi</label>
+            <textarea name="Tindak_Lanjut_Rekomendasi"></textarea>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" onclick="closeModal('formBackdrop')">Batal</button>
+          <button type="submit" class="primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
-    const registryData = [
-      {
-        ID_KS: "KS-HIB-2026-001",
-        Kategori_KS: "Hibah",
-        Judul_Kerja_Sama: "Energy Hub 2.0: Green Energy Top-up",
-        Jenis_Instrumen: "Grant Agreement",
-        Mitra: "GIZ (Jerman)",
-        Satker: "Ditjen EBTKE",
-        Tanggal_Berakhir: "2028-08-31",
-        Status_KS: "Aktif",
-        PIC_Internal: "hibah@esdm.go.id",
-        Progres_Pct: 40,
-        Outcome: "Penyusunan roadmap implementasi Energy Hub 2.0",
-        Keuangan: "EUR 5.000.000 (Realisasi: EUR 1.250.000 • Teregister)"
-      },
-      {
-        ID_KS: "KS-BIL-2026-002",
-        Kategori_KS: "Bilateral",
-        Judul_Kerja_Sama: "Kerja Sama Transisi Energi & Ketenagalistrikan RI-Korea",
-        Jenis_Instrumen: "MoU",
-        Mitra: "MOTIE (Korea Selatan)",
-        Satker: "Ditjen Gatrik",
-        Tanggal_Berakhir: "2027-02-20",
-        Status_KS: "Aktif",
-        PIC_Internal: "bilateral@esdm.go.id",
-        Progres_Pct: 75,
-        Outcome: "Penyelenggaraan Joint Working Group RI-Korea ke-2",
-        Keuangan: "Non-Hibah / Teknis"
-      },
-      {
-        ID_KS: "KS-MLT-2026-003",
-        Kategori_KS: "Multilateral",
-        Judul_Kerja_Sama: "Indonesia-Cambodia-Germany SSTC Decentralized Renewable Energy",
-        Jenis_Instrumen: "IA",
-        Mitra: "MME (Kamboja)",
-        Satker: "PPSDM KEBTKE",
-        Tanggal_Berakhir: "2027-03-01",
-        Status_KS: "Aktif",
-        PIC_Internal: "multilateral@esdm.go.id",
-        Progres_Pct: 60,
-        Outcome: "Workshop teknis DRE untuk delegasi Kamboja",
-        Keuangan: "Co-financing / Kapasitas"
-      },
-      {
-        ID_KS: "KS-DN-2026-004",
-        Kategori_KS: "Dalam Negeri",
-        Judul_Kerja_Sama: "Sinergi Pengembangan Energi Baru Terbarukan Daerah",
-        Jenis_Instrumen: "PKS",
-        Mitra: "K/L / Pemda",
-        Satker: "Ditjen EBTKE",
-        Tanggal_Berakhir: "2028-06-30",
-        Status_KS: "Aktif",
-        PIC_Internal: "dn@esdm.go.id",
-        Progres_Pct: 50,
-        Outcome: "Pendampingan teknis dan pertukaran data EBT daerah",
-        Keuangan: "APBN / Sinergi Program"
-      }
+    const STORAGE_KEY = "KLIK_MASTER_KS_V1";
+    const SEED_DATA = [
+      { ID_KS:"KS-BIL-2023-001", Kategori_KS:"Bilateral", Kawasan:"Afrika", Mitra:"Aljazair", Judul_Kerja_Sama:"Agreement on Energy and Mining Cooperation", Penandatangan:"Menlu RI & Menlu Aljazair", SubKoordinator:"SubKoordinator Bilateral", Tanggal_Berlaku:"2025-08-21", Tanggal_Berakhir:"2035-08-21", Status_KS:"Aktif", Progres_Pct:80, Catatan_Perkembangan:"Pemberlakuan efektif sejak 21 Agustus 2025.", Tindak_Lanjut_Rekomendasi:"Pantau operasi PIEP di Blok 405A dan agenda JTC." },
+      { ID_KS:"KS-BIL-2023-002", Kategori_KS:"Bilateral", Kawasan:"Afrika", Mitra:"Kenya", Judul_Kerja_Sama:"MoU in the Energy Sector", Penandatangan:"Menteri ESDM & Menteri Energi Kenya", SubKoordinator:"SubKoordinator Bilateral", Tanggal_Berlaku:"2023-08-21", Tanggal_Berakhir:"2027-02-10", Status_KS:"Aktif", Progres_Pct:65, Catatan_Perkembangan:"3rd Exchange SSTC Geothermal terlaksana di Manado/Tomohon.", Tindak_Lanjut_Rekomendasi:"Siapkan evaluasi perpanjangan MoU (mendekati H-90)." },
+      { ID_KS:"KS-MLT-1999-001", Kategori_KS:"Multilateral", Kawasan:"Global", Mitra:"G20", Judul_Kerja_Sama:"Energy Abundance Working Group / Ministerial Meeting", Penandatangan:"Forum Multilateral", SubKoordinator:"SubKoordinator Multilateral", Tanggal_Berlaku:"1999-09-26", Tanggal_Berakhir:"", Status_KS:"Aktif", Progres_Pct:70, Catatan_Perkembangan:"Fokus ketahanan energi, perizinan, dan mineral kritis.", Tindak_Lanjut_Rekomendasi:"Koordinasi materi teknis lintas Ditjen." },
+      { ID_KS:"KS-REG-2025-002", Kategori_KS:"Multilateral", Kawasan:"Regional (ASEAN)", Mitra:"AMEM", Judul_Kerja_Sama:"ASEAN Minister on Energy Meeting (APAEC 2026-2030)", Penandatangan:"AMS Energy Ministers", SubKoordinator:"SubKoordinator Multilateral", Tanggal_Berlaku:"2025-10-17", Tanggal_Berakhir:"2030-12-31", Status_KS:"Aktif", Progres_Pct:75, Catatan_Perkembangan:"Tindak lanjut MoU Enhanced APG & New APSA.", Tindak_Lanjut_Rekomendasi:"Finalisasi kesiapan SOME & AMEM." },
+      { ID_KS:"KS-HIB-2026-001", Kategori_KS:"Hibah", Kawasan:"Bilateral / Eropa", Mitra:"GIZ (Jerman)", Judul_Kerja_Sama:"Energy Hub 2.0: Green Energy Top-up", Penandatangan:"Kepala Biro KLIK & GIZ", SubKoordinator:"SubKoordinator Hibah", Tanggal_Berlaku:"2026-09-01", Tanggal_Berakhir:"2028-08-31", Status_KS:"Aktif", Progres_Pct:40, Catatan_Perkembangan:"Penyusunan roadmap implementasi (EUR 5 jt).", Tindak_Lanjut_Rekomendasi:"Sinkronisasi registrasi & realisasi MAK 709/721." },
+      { ID_KS:"KS-DN-2026-001", Kategori_KS:"Dalam Negeri", Kawasan:"Nasional", Mitra:"K/L & Pemda", Judul_Kerja_Sama:"Sinergi Pengembangan EBT Daerah", Penandatangan:"Ditjen EBTKE & Pemda", SubKoordinator:"SubKoordinator Dalam Negeri", Tanggal_Beraku:"2026-07-01", Tanggal_Berakhir:"2028-06-30", Status_KS:"Aktif", Progres_Pct:50, Catatan_Perkembangan:"Pendampingan teknis & pertukaran data daerah.", Tindak_Lanjut_Rekomendasi:"Verifikasi draf PKS prioritas." }
     ];
 
-    const calendarEvents = [
-      {
-        date: "2027-01-12",
-        time: "09:00–11:00",
-        kategori: "Hibah",
-        cls: "ev-hibah",
-        title: "[Hibah] Monev Triwulan - Energy Hub 2.0 GIZ (Ditjen EBTKE)",
-        pic: "SubKoordinator Hibah",
-        desc: "Tinjauan progres Q1 2027 & realisasi anggaran pada Master Registry."
-      },
-      {
-        date: "2027-01-25",
-        time: "08:00–17:00",
-        kategori: "ALL",
-        cls: "ev-cutoff",
-        title: "[ALL] Cut-off Update Data Bulanan Master Registry",
-        pic: "Seluruh SubKoordinator",
-        desc: "Batas akhir pembaruan Status_KS dan OUTCOME_TEKNIS sebelum paparan pimpinan."
-      },
-      {
-        date: "2027-01-25",
-        time: "13:30–15:30",
-        kategori: "Bilateral",
-        cls: "ev-bilateral",
-        title: "[Bilateral] Joint Working Group - RI-Korea MOTIE (Ditjen Gatrik)",
-        pic: "SubKoordinator Bilateral",
-        desc: "Pembahasan perpanjangan MoU (mendekati ambang alert masa berlaku)."
-      },
-      {
-        date: "2027-02-05",
-        time: "10:00–11:30",
-        kategori: "Multilateral",
-        cls: "ev-multilateral",
-        title: "[Multilateral] Rapat Koordinasi - Indonesia-Cambodia-Germany DRE (PPSDM KEBTKE)",
-        pic: "SubKoordinator Multilateral",
-        desc: "Finalisasi jadwal pelatihan teknis delegasi Kamboja."
-      },
-      {
-        date: "2027-02-12",
-        time: "09:30–11:00",
-        kategori: "Dalam Negeri",
-        cls: "ev-dn",
-        title: "[Dalam Negeri] Koordinasi PKS - Pengembangan EBT Daerah (Ditjen EBTKE)",
-        pic: "SubKoordinator Dalam Negeri",
-        desc: "Sinkronisasi rencana kerja sama dan pertukaran data EBT dengan Pemda."
-      }
+    const AGENDAS = [
+      { date:"2027-01-12", title:"[Hibah] Monev Triwulan - Energy Hub 2.0 GIZ", pic:"SubKoordinator Hibah" },
+      { date:"2027-01-25", title:"[ALL] Cut-off Update Data Bulanan Master Kerja Sama", pic:"Seluruh SubKoordinator" },
+      { date:"2027-02-05", title:"[Multilateral] Koordinasi SSTC & Forum Regional", pic:"SubKoordinator Multilateral" },
+      { date:"2027-02-12", title:"[Dalam Negeri] Sinkronisasi PKS EBT Daerah", pic:"SubKoordinator Dalam Negeri" }
     ];
 
-    let viewYear = 2027;
-    let viewMonth = 0;
+    const PAGE_META = {
+      home:     { title:"Home — Dashboard Kerja Sama", sub:"Ringkasan lintas SubKoordinator: Bilateral, Regional & Multilateral, Hibah, dan Dalam Negeri", cat:null },
+      regional: { title:"Kerja Sama Regional & Multilateral", sub:"Daftar forum regional & multilateral — Find/Search, Sort, Filter, dan CRUD", cat:"Multilateral" },
+      bilateral:{ title:"Kerja Sama Bilateral", sub:"Daftar perjanjian bilateral — Find/Search, Sort, Filter, dan CRUD", cat:"Bilateral" },
+      hibah:    { title:"Kerja Sama Hibah", sub:"Daftar kerja sama hibah — Find/Search, Sort, Filter, dan CRUD", cat:"Hibah" },
+      dn:       { title:"Kerja Sama Dalam Negeri", sub:"Daftar kerja sama dalam negeri — Find/Search, Sort, Filter, dan CRUD", cat:"Dalam Negeri" }
+    };
+
+    let data = loadData();
+    let currentPage = "home";
+    let editingId = null;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (_) {}
+      return structuredClone(SEED_DATA);
+    }
+    function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
 
     function computeAlert(item) {
-      const today = new Date();
-      const end = new Date(item.Tanggal_Berakhir + "T00:00:00");
-      const diffDays = Math.ceil((end - today) / 86400000);
-      if (item.Status_KS === "Aktif" && diffDays < 0) return { label: "PERLU UPDATE", cls: "alert-update", days: diffDays };
-      if (item.Status_KS === "Aktif" && diffDays <= 30) return { label: "ALERT H-30", cls: "alert-h30", days: diffDays };
-      if (item.Status_KS === "Aktif" && diffDays <= 90) return { label: "ALERT H-90", cls: "alert-h90", days: diffDays };
-      return { label: "AMAN", cls: "alert-aman", days: diffDays };
+      if (!item.Tanggal_Berakhir || item.Status_KS !== "Aktif") return { label:"AMAN", cls:"a-ok", days:null };
+      const diff = Math.ceil((new Date(item.Tanggal_Berakhir + "T00:00:00") - new Date()) / 86400000);
+      if (diff < 0) return { label:"PERLU UPDATE", cls:"a-exp", days:diff };
+      if (diff <= 30) return { label:"ALERT H-30", cls:"a-30", days:diff };
+      if (diff <= 90) return { label:"ALERT H-90", cls:"a-90", days:diff };
+      return { label:"AMAN", cls:"a-ok", days:diff };
     }
 
-    function katBadgeClass(kat) {
-      if (kat === "Hibah") return "b-hibah";
-      if (kat === "Bilateral") return "b-bilateral";
-      if (kat === "Multilateral") return "b-multilateral";
-      if (kat === "Dalam Negeri") return "b-dn";
-      return "b-bilateral";
+    function catBadge(cat) {
+      if (cat === "Bilateral") return "b-bil";
+      if (cat === "Multilateral") return "b-mlt";
+      if (cat === "Hibah") return "b-hib";
+      return "b-dn";
     }
 
-    function getFilteredData() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const kat = document.getElementById("katFilter").value;
-      const st = document.getElementById("statusFilter").value;
-      return registryData.filter(d => {
-        const matchKat = kat === "ALL" || d.Kategori_KS === kat;
-        const matchSt = st === "ALL" || d.Status_KS === st;
-        const hay = `${d.ID_KS} ${d.Kategori_KS} ${d.Judul_Kerja_Sama} ${d.Mitra} ${d.Satker}`.toLowerCase();
-        return matchKat && matchSt && (!q || hay.includes(q));
-      });
+    function updateNavCounts() {
+      document.getElementById("cnt-all").textContent = data.length;
+      document.getElementById("cnt-regional").textContent = data.filter(d => d.Kategori_KS === "Multilateral").length;
+      document.getElementById("cnt-bilateral").textContent = data.filter(d => d.Kategori_KS === "Bilateral").length;
+      document.getElementById("cnt-hibah").textContent = data.filter(d => d.Kategori_KS === "Hibah").length;
+      document.getElementById("cnt-dn").textContent = data.filter(d => d.Kategori_KS === "Dalam Negeri").length;
     }
 
-    function renderKPIs(rows) {
-      const total = rows.length;
-      const aktif = rows.filter(r => r.Status_KS === "Aktif").length;
-      const alerts = rows.filter(r => computeAlert(r).label !== "AMAN").length;
-      const avgProg = total ? Math.round(rows.reduce((a, b) => a + Number(b.Progres_Pct || 0), 0) / total) : 0;
-
-      document.getElementById("kpiGrid").innerHTML = `
-        <div class="kpi-card"><div class="kpi-label">Total Kerja Sama</div><div class="kpi-value">${total}</div><div class="kpi-sub">Terfilter di registry</div></div>
-        <div class="kpi-card"><div class="kpi-label">Status Aktif</div><div class="kpi-value">${aktif}</div><div class="kpi-sub">Instrumen berjalan</div></div>
-        <div class="kpi-card"><div class="kpi-label">Alert Masa Berlaku</div><div class="kpi-value">${alerts}</div><div class="kpi-sub">H-90 / H-30 / Update</div></div>
-        <div class="kpi-card"><div class="kpi-label">Rata-rata Progres</div><div class="kpi-value">${avgProg}%</div><div class="kpi-sub">Output teknis tercatat</div></div>
-      `;
-    }
-
-    function renderRegistry(rows) {
-      const body = document.getElementById("registryBody");
-      if (!rows.length) {
-        body.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">Tidak ada data sesuai filter.</td></tr>`;
-        return;
-      }
-      body.innerHTML = rows.map((r, i) => {
-        const al = computeAlert(r);
-        return `
-          <tr onclick="openRegistryModal(${i})">
-            <td><strong>${r.ID_KS}</strong><div style="font-size:0.75rem;color:var(--muted);">${r.Jenis_Instrumen}</div></td>
-            <td><span class="badge ${katBadgeClass(r.Kategori_KS)}">${r.Kategori_KS}</span></td>
-            <td><strong>${r.Judul_Kerja_Sama}</strong><div style="font-size:0.78rem;color:var(--muted);">${r.Outcome}</div></td>
-            <td>${r.Mitra}<div style="font-size:0.78rem;color:var(--muted);">${r.Satker}</div></td>
-            <td>${r.Tanggal_Berakhir}<div style="font-size:0.74rem;color:var(--muted);">${al.days} hari lagi</div></td>
-            <td><span class="badge ${al.cls}">${al.label}</span></td>
-            <td>${r.Status_KS}</td>
-            <td><strong>${r.Progres_Pct}%</strong><div style="font-size:0.74rem;color:var(--muted);">${r.Keuangan}</div></td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function renderCalendar() {
-      const kat = document.getElementById("katFilter").value;
-      const events = calendarEvents.filter(e => kat === "ALL" || e.kategori === kat || e.kategori === "ALL");
-      const monthNames = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-      document.getElementById("calMonthLabel").textContent = `${monthNames[viewMonth]} ${viewYear}`;
-
-      const firstDay = new Date(viewYear, viewMonth, 1).getDay();
-      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-      const dows = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
-      let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
-
-      for (let i = 0; i < firstDay; i++) {
-        html += `<div class="cal-cell muted"></div>`;
-      }
-      for (let day = 1; day <= daysInMonth; day++) {
-        const iso = `${viewYear}-${String(viewMonth + 1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
-        const dayEvs = events.filter(e => e.date === iso);
-        html += `<div class="cal-cell"><div class="cal-day">${day}</div>` +
-          dayEvs.map(ev => `<div class="event-chip ${ev.cls}" onclick="openEventModal('${iso}','${encodeURIComponent(ev.title)}')">${ev.time} • ${ev.title}</div>`).join("") +
-          `</div>`;
-      }
-      document.getElementById("calGrid").innerHTML = html;
-    }
-
-    function openRegistryModal(idx) {
-      const r = getFilteredData()[idx];
-      if (!r) return;
-      document.getElementById("modalTitle").textContent = `${r.ID_KS} — ${r.Judul_Kerja_Sama}`;
-      document.getElementById("modalSubtitle").textContent = `${r.Kategori_KS} • ${r.Jenis_Instrumen} • Status: ${r.Status_KS}`;
-      document.getElementById("modalMeta").innerHTML = `
-        <div class="meta-box"><small>Mitra</small>${r.Mitra}</div>
-        <div class="meta-box"><small>Satker Utama</small>${r.Satker}</div>
-        <div class="meta-box"><small>PIC Internal</small>${r.PIC_Internal}</div>
-        <div class="meta-box"><small>Tanggal Berakhir</small>${r.Tanggal_Berakhir}</div>
-      `;
-      document.getElementById("modalExtra").innerHTML = `
-        <p><strong>Outcome Teknis:</strong> ${r.Outcome} (${r.Progres_Pct}%)</p>
-        <p style="margin-bottom:0;"><strong>Keuangan / Realisasi:</strong> ${r.Keuangan}</p>
-      `;
-      document.getElementById("modalBackdrop").classList.add("open");
-    }
-
-    function openEventModal(date, encodedTitle) {
-      const title = decodeURIComponent(encodedTitle);
-      const ev = calendarEvents.find(e => e.date === date && e.title === title);
-      if (!ev) return;
-      document.getElementById("modalTitle").textContent = ev.title;
-      document.getElementById("modalSubtitle").textContent = `${ev.date} • ${ev.time} WIB`;
-      document.getElementById("modalMeta").innerHTML = `
-        <div class="meta-box"><small>Kategori</small>${ev.kategori}</div>
-        <div class="meta-box"><small>Pengampu</small>${ev.pic}</div>
-      `;
-      document.getElementById("modalExtra").innerHTML = `<p style="margin-bottom:0;">${ev.desc}</p>`;
-      document.getElementById("modalBackdrop").classList.add("open");
-    }
-
-    function closeModal(e) {
-      if (!e || e.target.id === "modalBackdrop") {
-        document.getElementById("modalBackdrop").classList.remove("open");
-      }
-    }
-
-    function switchTab(tab) {
-      document.getElementById("tabRegistry").classList.toggle("active", tab === "registry");
-      document.getElementById("tabCalendar").classList.toggle("active", tab === "calendar");
-      document.getElementById("registryPanel").classList.toggle("hidden", tab !== "registry");
-      document.getElementById("calendarPanel").classList.toggle("hidden", tab !== "calendar");
+    function goPage(page) {
+      currentPage = page;
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.page === page));
+      const meta = PAGE_META[page];
+      document.getElementById("pageTitle").textContent = meta.title;
+      document.getElementById("pageSubtitle").textContent = meta.sub;
+      document.getElementById("page-home").classList.toggle("hidden", page !== "home");
+      document.getElementById("page-table").classList.toggle("hidden", page === "home");
       render();
     }
 
-    function shiftMonth(delta) {
-      viewMonth += delta;
-      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
-      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
-      renderCalendar();
-    }
-    function resetMonth() { viewYear = 2027; viewMonth = 0; renderCalendar(); }
+    function renderHome() {
+      const total = data.length;
+      const aktif = data.filter(d => d.Status_KS === "Aktif").length;
+      const alerts = data.filter(d => computeAlert(d).label !== "AMAN").length;
+      const avgProg = total ? Math.round(data.reduce((s, d) => s + Number(d.Progres_Pct || 0), 0) / total) : 0;
 
-    function exportCSV() {
-      const headers = ["ID_KS","Kategori_KS","Judul_Kerja_Sama","Jenis_Instrumen","Mitra","Satker","Tanggal_Berakhir","Status_KS","PIC_Internal","Progres_Pct"];
-      const lines = [headers.join(",")].concat(
-        registryData.map(r => headers.map(h => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))
-      );
-      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      document.getElementById("homeKpis").innerHTML = `
+        <div class="card"><div class="kpi-label">Total Kerja Sama</div><div class="kpi-val">${total}</div><div class="kpi-note">Seluruh kategori aktif &amp; arsip</div></div>
+        <div class="card"><div class="kpi-label">Status Aktif</div><div class="kpi-val">${aktif}</div><div class="kpi-note">Sedang berjalan</div></div>
+        <div class="card"><div class="kpi-label">Alert Masa Berlaku</div><div class="kpi-val">${alerts}</div><div class="kpi-note">H-90 / H-30 / Perlu Update</div></div>
+        <div class="card"><div class="kpi-label">Rata-rata Progres</div><div class="kpi-val">${avgProg}%</div><div class="kpi-note">Capaian teknis tercatat</div></div>
+      `;
+
+      const cats = ["Bilateral","Multilateral","Hibah","Dalam Negeri"];
+      document.getElementById("categoryBars").innerHTML = cats.map(c => {
+        const n = data.filter(d => d.Kategori_KS === c).length;
+        const pct = total ? Math.round((n / total) * 100) : 0;
+        const label = c === "Multilateral" ? "Regional & Multilateral" : c;
+        return `<div class="bar-row"><div class="bar-head"><span>${label}</span><strong>${n} (${pct}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
+      }).join("");
+
+      document.getElementById("agendaList").innerHTML = AGENDAS.map(a =>
+        `<div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;font-size:0.84rem;">
+          <div><strong>${a.title}</strong><div style="color:var(--muted);font-size:0.76rem;">${a.pic}</div></div>
+          <span class="badge b-bil">${a.date}</span>
+        </div>`
+      ).join("");
+
+      const priorityRows = [...data]
+        .map(d => ({ d, al: computeAlert(d) }))
+        .sort((a, b) => (a.al.days ?? 99999) - (b.al.days ?? 99999))
+        .slice(0, 6);
+
+      document.getElementById("radarBody").innerHTML = priorityRows.map(({ d, al }) => `
+        <tr onclick="openViewModal('${esc(d.ID_KS)}')" style="cursor:pointer;">
+          <td><strong>${esc(d.ID_KS)}</strong></td>
+          <td><span class="badge ${catBadge(d.Kategori_KS)}">${esc(d.Kategori_KS)}</span></td>
+          <td>${esc(d.Mitra)}</td>
+          <td>${esc(d.Judul_Kerja_Sama)}</td>
+          <td>${esc(d.Tanggal_Berakhir || "-")}</td>
+          <td><span class="badge ${al.cls}">${al.label}</span></td>
+          <td>${esc(d.Tindak_Lanjut_Rekomendasi || "-")}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderTablePage() {
+      const cat = PAGE_META[currentPage].cat;
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const st = document.getElementById("statusFilter").value;
+      const alFilter = document.getElementById("alertFilter").value;
+      const sortField = document.getElementById("sortField").value;
+      const sortDir = document.getElementById("sortDir").value;
+
+      let rows = data.filter(d => {
+        if (cat && d.Kategori_KS !== cat) return false;
+        if (st !== "ALL" && d.Status_KS !== st) return false;
+        const al = computeAlert(d).label;
+        if (alFilter !== "ALL" && al !== alFilter) return false;
+        const hay = `${d.ID_KS} ${d.Kawasan} ${d.Mitra} ${d.Judul_Kerja_Sama} ${d.Penandatangan} ${d.SubKoordinator}`.toLowerCase();
+        return !q || hay.includes(q);
+      });
+
+      rows.sort((a, b) => {
+        let va = a[sortField] ?? "", vb = b[sortField] ?? "";
+        if (sortField === "Progres_Pct") { va = Number(va); vb = Number(vb); }
+        const cmp = va < vb ? -1 : va > vb ? 1 : 0;
+        return sortDir === "asc" ? cmp : -cmp;
+      });
+
+      document.getElementById("tableCountLabel").textContent = `${rows.length} data ditampilkan`;
+      document.getElementById("crudBody").innerHTML = rows.length ? rows.map(d => {
+        const al = computeAlert(d);
+        return `
+          <tr>
+            <td><strong>${esc(d.ID_KS)}</strong></td>
+            <td>${esc(d.Kawasan || "-")}</td>
+            <td><strong>${esc(d.Mitra)}</strong><div style="font-size:0.75rem;color:var(--muted);">${esc(d.SubKoordinator || "")}</div></td>
+            <td>${esc(d.Judul_Kerja_Sama)}</td>
+            <td>${esc(d.Tanggal_Berlaku || "-")} s/d ${esc(d.Tanggal_Berakhir || "-")}</td>
+            <td><span class="badge ${al.cls}">${al.label}</span></td>
+            <td>${esc(d.Status_KS)}</td>
+            <td>${Number(d.Progres_Pct || 0)}%</td>
+            <td class="actions-cell">
+              <button class="sm" onclick="openViewModal('${esc(d.ID_KS)}')">View</button>
+              <button class="sm" onclick="openFormModal('${esc(d.ID_KS)}')">Edit</button>
+              <button class="sm danger" onclick="deleteItem('${esc(d.ID_KS)}')">Del</button>
+            </td>
+          </tr>
+        `;
+      }).join("") : `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px;">Tidak ada data yang cocok.</td></tr>`;
+    }
+
+    function openViewModal(id) {
+      const d = data.find(x => x.ID_KS === id);
+      if (!d) return;
+      const al = computeAlert(d);
+      document.getElementById("viewTitle").textContent = `${d.ID_KS} — ${d.Judul_Kerja_Sama}`;
+      document.getElementById("viewSub").textContent = `${d.Kategori_KS} • ${d.Status_KS} • Alert: ${al.label}`;
+      document.getElementById("viewGrid").innerHTML = `
+        <div class="detail-box"><small>Kawasan</small>${esc(d.Kawasan || "-")}</div>
+        <div class="detail-box"><small>Mitra / Forum</small>${esc(d.Mitra)}</div>
+        <div class="detail-box"><small>Penandatangan</small>${esc(d.Penandatangan || "-")}</div>
+        <div class="detail-box"><small>SubKoordinator</small>${esc(d.SubKoordinator || "-")}</div>
+        <div class="detail-box"><small>Masa Berlaku</small>${esc(d.Tanggal_Berlaku || "-")} s/d ${esc(d.Tanggal_Berakhir || "-")}</div>
+        <div class="detail-box"><small>Progres</small>${Number(d.Progres_Pct || 0)}%</div>
+      `;
+      document.getElementById("viewNotes").textContent = d.Catatan_Perkembangan || "-";
+      document.getElementById("viewFollowup").textContent = d.Tindak_Lanjut_Rekomendasi || "-";
+      document.getElementById("viewEditBtn").onclick = () => { closeModal("viewBackdrop"); openFormModal(d.ID_KS); };
+      document.getElementById("viewBackdrop").classList.add("open");
+    }
+
+    function openFormModal(id) {
+      editingId = id;
+      const form = document.getElementById("ksForm");
+      form.reset();
+      const defaultCat = PAGE_META[currentPage].cat || "Bilateral";
+      if (id) {
+        const d = data.find(x => x.ID_KS === id);
+        if (!d) return;
+        document.getElementById("formTitle").textContent = `Edit Kerja Sama — ${id}`;
+        Object.entries(d).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v ?? ""; });
+      } else {
+        document.getElementById("formTitle").textContent = "Tambah Kerja Sama";
+        form.elements["Kategori_KS"].value = defaultCat;
+      }
+      document.getElementById("formBackdrop").classList.add("open");
+    }
+
+    function saveForm(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const item = Object.fromEntries(fd.entries());
+      item.Progres_Pct = Number(item.Progres_Pct || 0);
+
+      if (editingId) {
+        const idx = data.findIndex(x => x.ID_KS === editingId);
+        if (idx >= 0) data[idx] = item;
+      } else {
+        if (data.some(x => x.ID_KS === item.ID_KS)) {
+          alert("ID_KS sudah ada. Gunakan ID unik.");
+          return;
+        }
+        data.unshift(item);
+      }
+      saveData();
+      closeModal("formBackdrop");
+      render();
+    }
+
+    function deleteItem(id) {
+      if (!confirm(`Hapus data ${id}?`)) return;
+      data = data.filter(x => x.ID_KS !== id);
+      saveData();
+      render();
+    }
+
+    function resetDemoData() {
+      if (!confirm("Kembalikan data ke contoh awal?")) return;
+      data = structuredClone(SEED_DATA);
+      saveData();
+      render();
+    }
+
+    function exportCurrentCSV() {
+      const cat = PAGE_META[currentPage].cat;
+      const rows = cat ? data.filter(d => d.Kategori_KS === cat) : data;
+      const cols = ["ID_KS","Kategori_KS","Kawasan","Mitra","Judul_Kerja_Sama","Penandatangan","SubKoordinator","Tanggal_Berlaku","Tanggal_Berakhir","Status_KS","Progres_Pct","Catatan_Perkembangan","Tindak_Lanjut_Rekomendasi"];
+      const csv = [cols.join(",")].concat(
+        rows.map(r => cols.map(c => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(","))
+      ).join("\n");
+      const blob = new Blob([csv], { type:"text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "MASTER_KERJA_SAMA_KLIK.csv";
+      a.download = `MASTER_KS_${(cat || "ALL").replace(/\s+/g,"_")}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     }
 
-    function importCSV(event) {
-      const file = event.target.files?.[0];
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cur = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { cur += '"'; i++; }
+        else if (ch === '"') inQuotes = !inQuotes;
+        else if (ch === "," && !inQuotes) { row.push(cur); cur = ""; }
+        else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cur); rows.push(row); row = []; cur = "";
+        } else cur += ch;
+      }
+      if (cur.length || row.length) { row.push(cur); rows.push(row); }
+      return rows.filter(r => r.some(cell => cell.trim() !== ""));
+    }
+
+    function importCSV(ev) {
+      const file = ev.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        const lines = reader.result.split(/\r?\n/).filter(Boolean);
-        if (lines.length < 2) return;
-        const headers = lines[0].split(",").map(h => h.trim().replace(/^"|"$/g, ""));
-        const parsed = lines.slice(1).map(line => {
-          const vals = line.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || [];
+        const parsed = parseCSV(reader.result);
+        if (parsed.length < 2) return;
+        const headers = parsed[0].map(h => h.trim());
+        const imported = parsed.slice(1).map(vals => {
           const obj = {};
-          headers.forEach((h, idx) => obj[h] = (vals[idx] || "").replace(/^"|"$/g, "").replace(/""/g, '"'));
+          headers.forEach((h, i) => obj[h] = (vals[i] ?? "").trim());
           return {
-            ID_KS: obj.ID_KS || "KS-NEW",
-            Kategori_KS: obj.Kategori_KS || "Bilateral",
-            Judul_Kerja_Sama: obj.Judul_Kerja_Sama || "Tanpa Judul",
-            Jenis_Instrumen: obj.Jenis_Instrumen || "MoU",
+            ID_KS: obj.ID_KS || `KS-IMP-${Math.random().toString(36).slice(2,6).toUpperCase()}`,
+            Kategori_KS: obj.Kategori_KS || PAGE_META[currentPage].cat || "Bilateral",
+            Kawasan: obj.Kawasan || "",
             Mitra: obj.Mitra || "-",
-            Satker: obj.Satker || "-",
-            Tanggal_Berakhir: obj.Tanggal_Berakhir || "2027-12-31",
+            Judul_Kerja_Sama: obj.Judul_Kerja_Sama || "Tanpa Judul",
+            Penandatangan: obj.Penandatangan || "",
+            SubKoordinator: obj.SubKoordinator || obj.PIC_SubKoordinator || "",
+            Tanggal_Berlaku: obj.Tanggal_Berlaku || "",
+            Tanggal_Berakhir: obj.Tanggal_Berakhir || "",
             Status_KS: obj.Status_KS || "Aktif",
-            PIC_Internal: obj.PIC_Internal || "klik@esdm.go.id",
             Progres_Pct: Number(obj.Progres_Pct || 0),
-            Outcome: obj.Outcome || "Diimpor dari CSV",
-            Keuangan: obj.Keuangan || "-"
+            Catatan_Perkembangan: obj.Catatan_Perkembangan || "",
+            Tindak_Lanjut_Rekomendasi: obj.Tindak_Lanjut_Rekomendasi || ""
           };
         });
-        registryData.splice(0, registryData.length, ...parsed);
+        data = imported;
+        saveData();
         render();
       };
       reader.readAsText(file);
+      ev.target.value = "";
     }
+
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function closeBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+    function esc(s) { return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
 
     function render() {
-      const rows = getFilteredData();
-      renderKPIs(rows);
-      renderRegistry(rows);
-      renderCalendar();
+      updateNavCounts();
+      if (currentPage === "home") renderHome();
+      else renderTablePage();
     }
-
     render();
   </script>
 </body>
