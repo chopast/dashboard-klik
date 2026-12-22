@@ -977,4 +977,65 @@
 
     function parseCSV(text) {
       const rows = []; let row = [], cur = "", inQuotes = false;
-      for (let i = 0; i
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { cur += '"'; i++; }
+        else if (ch === '"') inQuotes = !inQuotes;
+        else if (ch === "," && !inQuotes) { row.push(cur); cur = ""; }
+        else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cur); rows.push(row); row = []; cur = "";
+        } else cur += ch;
+      }
+      if (cur.length || row.length) { row.push(cur); rows.push(row); }
+      return rows.filter(r => r.some(cell => cell.trim() !== ""));
+    }
+
+    function importCSV(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const parsed = parseCSV(reader.result);
+        if (parsed.length < 2) return;
+        const headers = parsed[0].map(h => h.trim());
+        data = parsed.slice(1).map(vals => {
+          const obj = {};
+          headers.forEach((h, i) => obj[h] = (vals[i] ?? "").trim());
+          return {
+            ID_KS: obj.ID_KS || `KS-IMP-${Math.random().toString(36).slice(2,6).toUpperCase()}`,
+            Kategori_KS: obj.Kategori_KS || PAGE_META[currentPage].cat || "Bilateral",
+            Kawasan: obj.Kawasan || "",
+            Mitra: obj.Mitra || "-",
+            Judul_Kerja_Sama: obj.Judul_Kerja_Sama || "Tanpa Judul",
+            Penandatangan: obj.Penandatangan || "",
+            SubKoordinator: obj.SubKoordinator || obj.PIC_SubKoordinator || "",
+            Tanggal_Berlaku: obj.Tanggal_Berlaku || "",
+            Tanggal_Berakhir: obj.Tanggal_Berakhir || "",
+            Status_KS: obj.Status_KS || "Aktif",
+            Progres_Pct: Number(obj.Progres_Pct || 0),
+            Catatan_Perkembangan: obj.Catatan_Perkembangan || "",
+            Tindak_Lanjut_Rekomendasi: obj.Tindak_Lanjut_Rekomendasi || ""
+          };
+        });
+        saveData();
+        render();
+      };
+      reader.readAsText(file);
+      ev.target.value = "";
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function closeBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+    function esc(s) { return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
+
+    function render() {
+      updateNavCounts();
+      if (currentPage === "home") renderHome();
+      else if (currentPage === "calendar") renderCalendar();
+      else renderTablePage();
+    }
+    render();
+  </script>
+</body>
+</html>
